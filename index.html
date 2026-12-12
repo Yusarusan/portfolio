@@ -1,3 +1,4 @@
+
 <!--
 ================================================================================
   ANTHONY (ANT) EL KHOURY | DIGITAL PROJECT MANAGER & PRODUCER PORTFOLIO (index.html)
@@ -878,13 +879,14 @@
       imgEl.src = `https://placehold.co/800x450/FFFBEB/18181B?text=${label}`;
     }
 
-    function smartLogoImg(candidates, alt, monogram) {
+    function smartLogoImg(candidates, alt, monogram, fullBleed = false) {
       const list = Array.isArray(candidates) && candidates.length ? candidates : [''];
       const firstSrc = list[0];
       const encodedList = escapeAttr(JSON.stringify(list));
       const safeAlt = escapeAttr(alt || '');
       const safeMono = escapeAttr(monogram || '?');
-      return `<img src="${escapeAttr(firstSrc)}" alt="${safeAlt}" class="w-full h-full object-contain p-1.5" data-candidates="${encodedList}" data-idx="0" data-monogram="${safeMono}" onerror="handleLogoImgError(this)" loading="lazy" />`;
+      const fitClass = fullBleed ? 'w-full h-full object-cover' : 'w-full h-full object-contain p-1.5';
+      return `<img src="${escapeAttr(firstSrc)}" alt="${safeAlt}" class="${fitClass}" data-candidates="${encodedList}" data-idx="0" data-monogram="${safeMono}" onerror="handleLogoImgError(this)" loading="lazy" />`;
     }
 
     function handleLogoImgError(imgEl) {
@@ -1672,6 +1674,7 @@
         company: 'Scando Cie',
         logoKey: 'logo-scando',
         monogram: 'SC',
+        fullBleed: true,
         period: { en: 'Mar – Jul 2026', fr: 'Mars – Juil 2026' },
         role: { en: 'Assistant Project Manager (Internship)', fr: 'Assistant chef de projet (Stage)' },
         bullets: {
@@ -1712,6 +1715,7 @@
         company: 'EONOOS',
         logoKey: 'logo-eonoos',
         monogram: 'EO',
+        fullBleed: true,
         period: { en: 'Jun – Aug 2025', fr: 'Juin – Août 2025' },
         role: { en: 'Systems & Interactive Producer on Trames (Internship)', fr: 'Producer Systèmes & Interactif sur Trames (Stage)' },
         bullets: {
@@ -1774,6 +1778,7 @@
         school: 'Cours Florent',
         logoKey: 'logo-florent',
         monogram: 'CF',
+        fullBleed: true,
         period: { en: '2023 – 2024', fr: '2023 – 2024' },
         degree: { en: 'Acting & Theater Certificate', fr: "Formation de l'Acteur / Brevet théâtral" },
         bullets: {
@@ -1955,7 +1960,7 @@
         <div class="wb-card rounded-2xl p-5">
           <div class="flex items-start gap-3.5">
             <div class="w-11 h-11 rounded-xl bg-white border-[1.5px] border-ink shadow-wb-sm overflow-hidden flex items-center justify-center shrink-0 mt-0.5">
-              ${smartLogoImg(ASSETS[item.logoKey], item.company + ' logo', item.monogram)}
+              ${smartLogoImg(ASSETS[item.logoKey], item.company + ' logo', item.monogram, item.fullBleed)}
             </div>
             <div class="flex-1 min-w-0">
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
@@ -1982,7 +1987,7 @@
         <div class="wb-card rounded-2xl p-5">
           <div class="flex items-start gap-3.5">
             <div class="w-11 h-11 rounded-xl bg-white border-[1.5px] border-ink shadow-wb-sm overflow-hidden flex items-center justify-center shrink-0 mt-0.5">
-              ${smartLogoImg(ASSETS[item.logoKey], item.school + ' logo', item.monogram)}
+              ${smartLogoImg(ASSETS[item.logoKey], item.school + ' logo', item.monogram, item.fullBleed)}
             </div>
             <div class="flex-1 min-w-0">
               <div class="flex items-center justify-between gap-2">
@@ -2290,3 +2295,5 @@
   </script>
 </body>
 </html>
+
+```
