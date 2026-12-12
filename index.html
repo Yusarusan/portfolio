@@ -10,6 +10,15 @@
   - assets/EN-CV-Anthony-El-Khoury.pdf
   - assets/FR-CV-Anthony-El-Khoury.pdf
 
+  [COMPANIES & SCHOOLS LOGOS] (auto-fallback: .png / .jpg / .jpeg / .webp / .svg)
+  - assets/logo-scando.png
+  - assets/logo-ltdn.png
+  - assets/logo-eonoos.png
+  - assets/logo-sensas.png
+  - assets/logo-ican.png
+  - assets/logo-florent.png
+  - assets/logo-sorbonne.png
+
   [1. TAB: TOTALLY ACCURATE BURN-OUT]
   - assets/tab-title.jpg
   - assets/tab-icon.png
@@ -151,6 +160,25 @@
     .modal-backdrop {
       backdrop-filter: blur(5px);
       -webkit-backdrop-filter: blur(5px);
+    }
+
+    /* Case Study Window Open / Close Animation */
+    #project-modal {
+      opacity: 0;
+      transition: opacity 0.22s ease;
+    }
+    #project-modal.is-open {
+      opacity: 1;
+    }
+    #project-modal-panel {
+      opacity: 0;
+      transform: translateY(20px) scale(0.94);
+      transition: transform 0.26s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease;
+      will-change: transform, opacity;
+    }
+    #project-modal.is-open #project-modal-panel {
+      opacity: 1;
+      transform: translateY(0) scale(1);
     }
 
     /* Toast Transitions */
@@ -724,7 +752,7 @@
        EDITORIAL CASE STUDY MODAL (INTERLEAVED TEXT → MEDIA → TEXT → MEDIA)
   ====================================================================== -->
   <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-ink/55 modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="relative w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-2xl bg-white border-[1.5px] border-ink shadow-wb-lg flex flex-col">
+    <div id="project-modal-panel" class="relative w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-2xl bg-white border-[1.5px] border-ink shadow-wb-lg flex flex-col">
       <!-- Sticky Modal Header -->
       <div class="sticky top-0 z-20 flex items-start justify-between gap-4 p-5 sm:p-6 bg-white/95 backdrop-blur-md border-b-[1.5px] border-ink">
         <div>
@@ -803,6 +831,14 @@
       'prod-stories': ['assets/prod-stories.jpeg', 'assets/prod-stories.jpg', 'assets/prod-stories.png'],
       'prod-bot': ['assets/prod-bot.png', 'assets/prod-bot.jpeg', 'assets/prod-bot.jpg'],
       'ican-poster': ['assets/24 ICAN.jpg', 'assets/24 ICAN.jpeg', 'assets/24 ICAN.png', 'assets/24-ican.jpg', 'assets/24-ican.jpeg', 'assets/24-ican.png'],
+      // Company & School Logos
+      'logo-scando': ['assets/logo-scando.png', 'assets/logo-scando.jpg', 'assets/logo-scando.jpeg', 'assets/logo-scando.webp', 'assets/logo-scando.svg'],
+      'logo-ltdn': ['assets/logo-ltdn.png', 'assets/logo-ltdn.jpg', 'assets/logo-ltdn.jpeg', 'assets/logo-ltdn.webp', 'assets/logo-ltdn.svg'],
+      'logo-eonoos': ['assets/logo-eonoos.png', 'assets/logo-eonoos.jpg', 'assets/logo-eonoos.jpeg', 'assets/logo-eonoos.webp', 'assets/logo-eonoos.svg'],
+      'logo-sensas': ['assets/logo-sensas.png', 'assets/logo-sensas.jpg', 'assets/logo-sensas.jpeg', 'assets/logo-sensas.webp', 'assets/logo-sensas.svg'],
+      'logo-ican': ['assets/logo-ican.png', 'assets/logo-ican.jpg', 'assets/logo-ican.jpeg', 'assets/logo-ican.webp', 'assets/logo-ican.svg'],
+      'logo-florent': ['assets/logo-florent.png', 'assets/logo-florent.jpg', 'assets/logo-florent.jpeg', 'assets/logo-florent.webp', 'assets/logo-florent.svg'],
+      'logo-sorbonne': ['assets/logo-sorbonne.png', 'assets/logo-sorbonne.jpg', 'assets/logo-sorbonne.jpeg', 'assets/logo-sorbonne.webp', 'assets/logo-sorbonne.svg'],
     };
 
     function escapeAttr(str) {
@@ -840,6 +876,32 @@
       imgEl.dataset.placeholderApplied = '1';
       const label = encodeURIComponent((imgEl.dataset.label || 'Image').replace(/^assets\//, ''));
       imgEl.src = `https://placehold.co/800x450/FFFBEB/18181B?text=${label}`;
+    }
+
+    function smartLogoImg(candidates, alt, monogram) {
+      const list = Array.isArray(candidates) && candidates.length ? candidates : [''];
+      const firstSrc = list[0];
+      const encodedList = escapeAttr(JSON.stringify(list));
+      const safeAlt = escapeAttr(alt || '');
+      const safeMono = escapeAttr(monogram || '?');
+      return `<img src="${escapeAttr(firstSrc)}" alt="${safeAlt}" class="w-full h-full object-contain p-1.5" data-candidates="${encodedList}" data-idx="0" data-monogram="${safeMono}" onerror="handleLogoImgError(this)" loading="lazy" />`;
+    }
+
+    function handleLogoImgError(imgEl) {
+      if (!imgEl) return;
+      try {
+        const list = JSON.parse(imgEl.dataset.candidates || '[]');
+        const nextIdx = parseInt(imgEl.dataset.idx || '0', 10) + 1;
+        if (nextIdx < list.length) {
+          imgEl.dataset.idx = String(nextIdx);
+          imgEl.src = list[nextIdx];
+          return;
+        }
+      } catch (e) {}
+      if (imgEl.dataset.fallbackApplied) return;
+      imgEl.dataset.fallbackApplied = '1';
+      const mono = imgEl.dataset.monogram || '?';
+      imgEl.outerHTML = `<span class="w-full h-full flex items-center justify-center bg-sticky font-mono text-xs font-bold text-ink">${mono}</span>`;
     }
 
     // Paste your YouTube Channel ID (starts with "UC...") from youtube.com/account_advanced
@@ -1608,6 +1670,8 @@
     const experienceData = [
       {
         company: 'Scando Cie',
+        logoKey: 'logo-scando',
+        monogram: 'SC',
         period: { en: 'Mar – Jul 2026', fr: 'Mars – Juil 2026' },
         role: { en: 'Assistant Project Manager (Internship)', fr: 'Assistant chef de projet (Stage)' },
         bullets: {
@@ -1627,6 +1691,8 @@
       },
       {
         company: 'La Tête Dans Les Nuages',
+        logoKey: 'logo-ltdn',
+        monogram: 'LT',
         period: { en: 'Jun – Nov 2025', fr: 'Juin – Nov 2025' },
         role: { en: 'Customer Service (Permanent)', fr: 'Assistant clientèle (CDI)' },
         bullets: {
@@ -1644,6 +1710,8 @@
       },
       {
         company: 'EONOOS',
+        logoKey: 'logo-eonoos',
+        monogram: 'EO',
         period: { en: 'Jun – Aug 2025', fr: 'Juin – Août 2025' },
         role: { en: 'Systems & Interactive Producer on Trames (Internship)', fr: 'Producer Systèmes & Interactif sur Trames (Stage)' },
         bullets: {
@@ -1663,6 +1731,8 @@
       },
       {
         company: 'SENSAS',
+        logoKey: 'logo-sensas',
+        monogram: 'SE',
         period: { en: 'Dec 2024 – Mar 2025', fr: 'Déc 2024 – Mars 2025' },
         role: { en: 'Game Master (Internship)', fr: 'Game Master en Escape Room (Stage)' },
         bullets: {
@@ -1685,6 +1755,8 @@
     const educationData = [
       {
         school: 'ICAN',
+        logoKey: 'logo-ican',
+        monogram: 'IC',
         period: { en: 'In progress', fr: 'En cours' },
         degree: { en: 'Bachelor in Digital Design', fr: 'Bachelor Designer Numérique' },
         bullets: {
@@ -1700,6 +1772,8 @@
       },
       {
         school: 'Cours Florent',
+        logoKey: 'logo-florent',
+        monogram: 'CF',
         period: { en: '2023 – 2024', fr: '2023 – 2024' },
         degree: { en: 'Acting & Theater Certificate', fr: "Formation de l'Acteur / Brevet théâtral" },
         bullets: {
@@ -1715,6 +1789,8 @@
       },
       {
         school: 'Sorbonne Nouvelle',
+        logoKey: 'logo-sorbonne',
+        monogram: 'SN',
         period: { en: '2023 – 2024', fr: '2023 – 2024' },
         degree: { en: 'Bachelor Year 1 (L1) Film Studies', fr: 'Licence 1 Études Cinématographiques' },
         bullets: {
@@ -1747,6 +1823,7 @@
     let currentLang = localStorage.getItem('ant_wb_lang') || 'en';
     let currentFilter = 'all';
     let activeProjectId = null;
+    let modalCloseTimer = null;
 
     function getNested(obj, path) {
       return path.split('.').reduce((acc, key) => (acc && acc[key] !== undefined ? acc[key] : null), obj);
@@ -1876,12 +1953,19 @@
     function renderExperience() {
       document.getElementById('experience-list').innerHTML = experienceData.map((item) => `
         <div class="wb-card rounded-2xl p-5">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
-            <h4 class="text-base font-bold text-ink">${item.company}</h4>
-            <span class="font-mono text-[11px] font-medium text-ink bg-sticky border border-ink/40 px-2 py-0.5 rounded w-fit">${item.period[currentLang]}</span>
+          <div class="flex items-start gap-3.5">
+            <div class="w-11 h-11 rounded-xl bg-white border-[1.5px] border-ink shadow-wb-sm overflow-hidden flex items-center justify-center shrink-0 mt-0.5">
+              ${smartLogoImg(ASSETS[item.logoKey], item.company + ' logo', item.monogram)}
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
+                <h4 class="text-base font-bold text-ink">${item.company}</h4>
+                <span class="font-mono text-[11px] font-medium text-ink bg-sticky border border-ink/40 px-2 py-0.5 rounded w-fit shrink-0">${item.period[currentLang]}</span>
+              </div>
+              <div class="text-xs sm:text-sm font-semibold text-ink/85 mt-1">${item.role[currentLang]}</div>
+            </div>
           </div>
-          <div class="text-xs sm:text-sm font-semibold text-ink/85 mt-1">${item.role[currentLang]}</div>
-          <ul class="mt-3 space-y-1.5 text-xs sm:text-sm text-muted">
+          <ul class="mt-3.5 space-y-1.5 text-xs sm:text-sm text-muted">
             ${item.bullets[currentLang].map((b) => `
               <li class="flex items-start gap-2">
                 <span class="w-1.5 h-1.5 rounded-full bg-marker border border-ink mt-1.5 shrink-0"></span>
@@ -1896,14 +1980,21 @@
     function renderEducation() {
       document.getElementById('education-list').innerHTML = educationData.map((item) => `
         <div class="wb-card rounded-2xl p-5">
-          <div class="flex items-center justify-between gap-2">
-            <h4 class="text-base font-bold text-ink">${item.school}</h4>
-            <span class="font-mono text-[11px] text-muted">${item.period[currentLang]}</span>
+          <div class="flex items-start gap-3.5">
+            <div class="w-11 h-11 rounded-xl bg-white border-[1.5px] border-ink shadow-wb-sm overflow-hidden flex items-center justify-center shrink-0 mt-0.5">
+              ${smartLogoImg(ASSETS[item.logoKey], item.school + ' logo', item.monogram)}
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-2">
+                <h4 class="text-base font-bold text-ink">${item.school}</h4>
+                <span class="font-mono text-[11px] text-muted shrink-0">${item.period[currentLang]}</span>
+              </div>
+              <div class="text-xs sm:text-sm font-semibold text-ink mt-1">
+                <span class="bg-markersoft px-1.5 py-0.5 rounded">${item.degree[currentLang]}</span>
+              </div>
+            </div>
           </div>
-          <div class="text-xs sm:text-sm font-semibold text-ink mt-1">
-            <span class="bg-markersoft px-1.5 py-0.5 rounded">${item.degree[currentLang]}</span>
-          </div>
-          <ul class="mt-2.5 space-y-1.5 text-xs sm:text-sm text-muted">
+          <ul class="mt-3 space-y-1.5 text-xs sm:text-sm text-muted">
             ${item.bullets[currentLang].map((b) => `
               <li class="flex items-start gap-2">
                 <span class="w-1.5 h-1.5 rounded-full bg-ink/50 mt-1.5 shrink-0"></span>
@@ -1965,7 +2056,14 @@
     function openProjectModal(projectId) {
       const p = projectsData.find((item) => item.id === projectId);
       if (!p) return;
+
+      const wasAlreadyOpen = activeProjectId !== null;
       activeProjectId = projectId;
+
+      if (modalCloseTimer) {
+        clearTimeout(modalCloseTimer);
+        modalCloseTimer = null;
+      }
 
       document.getElementById('modal-badge').textContent = p.badge[currentLang];
       document.getElementById('modal-title').textContent = p.title[currentLang];
@@ -2053,9 +2151,17 @@
       `;
 
       const modal = document.getElementById('project-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-      document.body.style.overflow = 'hidden';
+      const panel = document.getElementById('project-modal-panel');
+      if (panel) panel.scrollTop = 0;
+
+      if (!wasAlreadyOpen) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+        // Force reflow so the window open animation plays cleanly
+        void modal.offsetWidth;
+        modal.classList.add('is-open');
+      }
 
       // Trigger reliable muted autoplay for dynamically injected gameplay videos
       modal.querySelectorAll('video[autoplay]').forEach((v) => {
@@ -2072,12 +2178,19 @@
     }
 
     function closeProjectModal() {
+      if (!activeProjectId) return;
       activeProjectId = null;
       const modal = document.getElementById('project-modal');
       modal.querySelectorAll('video').forEach((v) => v.pause());
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-      document.body.style.overflow = '';
+      modal.classList.remove('is-open');
+
+      clearTimeout(modalCloseTimer);
+      modalCloseTimer = setTimeout(() => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        document.body.style.overflow = '';
+        modalCloseTimer = null;
+      }, 220);
     }
 
     function openLightboxFromFigure(containerEl) {
