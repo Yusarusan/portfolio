@@ -1,0 +1,2176 @@
+<!--
+================================================================================
+  ANTHONY (ANT) EL KHOURY | DIGITAL PROJECT MANAGER & PRODUCER PORTFOLIO (index.html)
+  100% Standalone • Bilingual EN / FR • Studio Whiteboard Aesthetic
+================================================================================
+  REQUIRED `assets/` FOLDER STRUCTURE (place `assets/` next to `index.html`):
+
+  [BRANDING & RESUMES]
+  - assets/logo.png
+  - assets/EN-CV-Anthony-El-Khoury.pdf
+  - assets/FR-CV-Anthony-El-Khoury.pdf
+
+  [1. TAB: TOTALLY ACCURATE BURN-OUT]
+  - assets/tab-title.jpg
+  - assets/tab-icon.png
+  - assets/tab-loading.gif             (auto-fallback: .png / .jpg / .jpeg)
+  - assets/tab-gameplay.jpg
+
+  [2. WITCHCRAFT BLOCKOUT]
+  - assets/blockout-banner.png
+  - assets/blockout-video.mp4          (also supports: blockout-video..mp4 / 8N7NQcGhc5tcrD8gNRDhYzFw.mp4)
+  - assets/blockout-proto.gif          (auto-fallback: .png / .jpg / .jpeg)
+  - assets/blockout-icons.jpeg
+
+  [3. BLOOP JOURNEY]
+  - assets/bloop-banner.png
+  - assets/bloop-video.mp4             (also supports: bloop-video..mp4 / a4HqCavn0NwM5Oi3IBxlHFMqUQ.mp4)
+
+  [4. LONG LIVE THE KING (LLTK: FROGGENBURG)]
+  - assets/lltk-banner.png
+  - assets/lltk-notes.jpg
+  - assets/lltk-deck.jpg
+  - assets/lltk-cards.jpeg
+
+  [5. AGILE PRODUCTION & ROADMAP MANAGEMENT]
+  - assets/prod-epics.png
+  - assets/prod-sprints.jpg
+  - assets/prod-stories.jpg
+  - assets/prod-bot.png
+
+  [6. 24H ICAN]
+  - assets/24 ICAN.jpg                 (auto-fallback: 24 ICAN.jpeg / 24 ICAN.png / 24-ican.jpg)
+================================================================================
+-->
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anthony El Khoury | Digital Project Manager &amp; Producer</title>
+  <meta name="description" content="Portfolio of Anthony (Ant) El Khoury, Digital Project Manager &amp; Producer. Video games, agile production pipelines, technical prototyping, and live cultural events." />
+
+  <!-- Google Fonts: Inter (lowkey modern sans) & JetBrains Mono (tags, dates, metadata) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            board: '#FCFCFA',
+            surface: '#FFFFFF',
+            ink: '#18181B',
+            muted: '#52525B',
+            marker: '#FFE033',
+            markersoft: '#FFF3A1',
+            sticky: '#FFFBEB',
+          },
+          fontFamily: {
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          boxShadow: {
+            wb: '3px 3px 0px #18181B',
+            'wb-sm': '2px 2px 0px #18181B',
+            'wb-lg': '5px 5px 0px #18181B',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Studio Whiteboard Dot-Grid Surface */
+    body {
+      background-color: #FCFCFA;
+      color: #18181B;
+      font-family: 'Inter', system-ui, sans-serif;
+      background-image: radial-gradient(rgba(24, 24, 27, 0.12) 1px, transparent 1px);
+      background-size: 22px 22px;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 {
+      letter-spacing: -0.025em;
+    }
+
+    /* Tactile Whiteboard Card */
+    .wb-card {
+      background-color: #FFFFFF;
+      border: 1.5px solid #18181B;
+      box-shadow: 3px 3px 0px #18181B;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .wb-card:hover {
+      transform: translate(-1.5px, -1.5px);
+      box-shadow: 4.5px 4.5px 0px #18181B;
+    }
+
+    /* Sticky Note Callout */
+    .wb-sticky {
+      background-color: #FFFBEB;
+      border: 1.5px solid #18181B;
+      box-shadow: 3px 3px 0px #18181B;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .wb-sticky:hover {
+      transform: translate(-1px, -1.5px);
+      box-shadow: 4px 4.5px 0px #18181B;
+    }
+
+    /* Tactile Whiteboard Button */
+    .wb-btn {
+      border: 1.5px solid #18181B;
+      box-shadow: 2px 2px 0px #18181B;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
+    }
+    .wb-btn:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0px #18181B;
+    }
+    .wb-btn:active {
+      transform: translate(1px, 1px);
+      box-shadow: 1px 1px 0px #18181B;
+    }
+
+    /* Highlighter Sweep */
+    .marker-highlight {
+      background: linear-gradient(180deg, transparent 58%, #FFE033 58%, #FFE033 94%, transparent 94%);
+      padding: 0 2px;
+    }
+
+    /* Modal Backdrop */
+    .modal-backdrop {
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+    }
+
+    /* Toast Transitions */
+    .toast-enter {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    .toast-exit {
+      transform: translateY(14px);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Clean Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAFAFA;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #18181B;
+      border-radius: 9999px;
+      border: 2px solid #FAFAFA;
+    }
+  </style>
+
+  <!-- Early logo fallback handler so onerror never fires before definition -->
+  <script>
+    const AVATAR_SVG_DATA = `
+      <svg viewBox="0 0 64 64" fill="none" class="w-full h-full" aria-label="Anthony El Khoury Avatar">
+        <rect width="64" height="64" fill="#FFFFFF"/>
+        <path d="M18 23C16 14 23 8 33 9C42 9 47 15 46 25C48 31 46 37 43 40L41 34C42 28 41 21 37 19C32 16 25 18 22 22Z" fill="#18181B"/>
+        <path d="M22 22V39C22 44 26 47 32 47C38 47 41 44 41 38V24" stroke="#18181B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="27" cy="29" r="5" fill="#FFFFFF" stroke="#18181B" stroke-width="2.2"/>
+        <circle cx="36" cy="29" r="5" fill="#FFFFFF" stroke="#18181B" stroke-width="2.2"/>
+        <circle cx="27.5" cy="29.5" r="1.7" fill="#18181B"/>
+        <circle cx="36.5" cy="29.5" r="1.7" fill="#18181B"/>
+        <path d="M26 35C23 35 23 39 27 39" stroke="#18181B" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M31 42C33 43.2 35.5 42.5 36.5 41" stroke="#18181B" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M17 64C18 54 23 50 32 50C41 50 46 54 47 64" stroke="#18181B" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>
+    `;
+
+    function handleLogoFallback(imgEl) {
+      if (!imgEl || imgEl.dataset.fallbackApplied) return;
+      imgEl.dataset.fallbackApplied = '1';
+      imgEl.outerHTML = AVATAR_SVG_DATA;
+    }
+  </script>
+</head>
+<body class="antialiased selection:bg-marker selection:text-ink">
+
+  <!-- =====================================================================
+       1. STICKY WHITEBOARD TOP BAR
+  ====================================================================== -->
+  <header class="fixed top-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-b-[1.5px] border-ink">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Left: Circular Avatar Logo + Name -->
+      <a href="#top" class="flex items-center gap-3 group focus:outline-none">
+        <div class="w-9 h-9 rounded-full bg-white border-[1.5px] border-ink shadow-wb-sm overflow-hidden flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+          <img
+            src="assets/logo.png"
+            alt="Anthony El Khoury Avatar"
+            class="w-full h-full object-contain p-0.5"
+            onerror="handleLogoFallback(this)"
+          />
+        </div>
+        <div class="flex flex-col">
+          <span class="font-semibold text-sm sm:text-[15px] tracking-tight text-ink leading-none">
+            Anthony El Khoury
+          </span>
+          <span data-i18n="nav.roleShort" class="font-mono text-[10px] text-muted mt-1 leading-none">
+            Digital Project Manager &amp; Producer
+          </span>
+        </div>
+      </a>
+
+      <!-- Center: Nav Links -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-muted">
+        <a href="#work" data-i18n="nav.work" class="hover:text-ink transition-colors">Work</a>
+        <a href="#experience" data-i18n="nav.experience" class="hover:text-ink transition-colors">Experience</a>
+        <a href="#about" data-i18n="nav.about" class="hover:text-ink transition-colors">About</a>
+        <a href="#contact" data-i18n="nav.contact" class="hover:text-ink transition-colors">Contact</a>
+      </nav>
+
+      <!-- Right: EN | FR Toggle + Direct View Resume -->
+      <div class="flex items-center gap-2.5">
+        <div role="group" aria-label="Language Switcher" class="flex items-center bg-board border-[1.5px] border-ink rounded-full p-0.5 shadow-wb-sm">
+          <button id="lang-en" type="button" onclick="setLanguage('en')" class="px-2.5 py-1 rounded-full font-mono text-xs font-semibold transition-all cursor-pointer">
+            EN
+          </button>
+          <button id="lang-fr" type="button" onclick="setLanguage('fr')" class="px-2.5 py-1 rounded-full font-mono text-xs font-semibold transition-all cursor-pointer">
+            FR
+          </button>
+        </div>
+
+        <a
+          id="nav-resume-link"
+          href="assets/EN-CV-Anthony-El-Khoury.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-marker text-ink font-semibold text-xs sm:text-sm wb-btn"
+        >
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+          </svg>
+          <span data-i18n="nav.resume">View Resume</span>
+        </a>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" class="md:hidden p-2 rounded-lg bg-white border-[1.5px] border-ink text-ink shadow-wb-sm cursor-pointer">
+          <svg id="menu-icon-open" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="menu-icon-close" class="w-4 h-4 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-b-[1.5px] border-ink px-4 pt-2 pb-4 space-y-1.5">
+      <a href="#work" data-i18n="nav.work" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-ink hover:bg-sticky">Work</a>
+      <a href="#experience" data-i18n="nav.experience" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-ink hover:bg-sticky">Experience</a>
+      <a href="#about" data-i18n="nav.about" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-ink hover:bg-sticky">About</a>
+      <a href="#contact" data-i18n="nav.contact" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-ink hover:bg-sticky">Contact</a>
+      <div class="pt-2">
+        <a
+          id="mobile-resume-link"
+          href="assets/EN-CV-Anthony-El-Khoury.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mobile-nav-link flex items-center justify-center gap-2 w-full px-4 py-2.5 rounded-lg bg-marker text-ink font-semibold text-sm wb-btn"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+          </svg>
+          <span data-i18n="nav.resume">View Resume</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="pt-24 sm:pt-28">
+
+    <!-- =====================================================================
+         2. HERO SECTION & PROFILE SNAPSHOT
+    ====================================================================== -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-16 sm:pb-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+
+        <!-- Left Column (7 cols) -->
+        <div class="lg:col-span-7">
+          <!-- Status Pill -->
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border-[1.5px] border-ink shadow-wb-sm font-mono text-xs text-ink mb-6">
+            <span class="relative flex h-2 w-2">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-600"></span>
+            </span>
+            <span data-i18n="hero.status">Available 2026–2027 • On-site / Hybrid • France</span>
+          </div>
+
+          <!-- Lowkey Headline -->
+          <h1 data-i18n="hero.headline" class="text-3xl sm:text-5xl font-bold tracking-tight text-ink leading-[1.1]">
+            Digital Project Manager &amp; Producer
+          </h1>
+          <p class="font-mono text-xs sm:text-sm text-muted mt-2">
+            Anthony (Ant) El Khoury • Paris, France
+          </p>
+
+          <!-- Exact About Me Copy from Resumes -->
+          <p data-i18n="hero.bio" class="mt-6 text-base sm:text-[17px] text-muted leading-relaxed max-w-2xl">
+            Passionate about creative industries, I combine artistic vision with project management skills. Seeking an Assistant Project Manager internship to help coordinate the production of your video games or cultural events.
+          </p>
+
+          <!-- CTA Row + Full-Width Matching YouTube Window -->
+          <div class="mt-8 w-full sm:w-fit max-w-full">
+            <div class="flex flex-wrap items-center gap-3">
+              <a
+                id="hero-resume-link"
+                href="assets/EN-CV-Anthony-El-Khoury.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-marker text-ink font-semibold text-sm wb-btn"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                </svg>
+                <span data-i18n="nav.resume">View Resume</span>
+              </a>
+
+              <a
+                href="https://www.linkedin.com/in/ant-el-khoury-5296ba326/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 px-4 py-3 rounded-lg bg-white text-ink font-semibold text-sm wb-btn"
+              >
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+                </svg>
+                <span>LinkedIn</span>
+              </a>
+
+              <a
+                href="mailto:antelkhoury@outlook.com"
+                onclick="copyEmail()"
+                class="inline-flex items-center gap-2 px-4 py-3 rounded-lg bg-white text-ink font-semibold text-sm wb-btn"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+                <span data-i18n="hero.ctaEmail">Email Me</span>
+              </a>
+
+              <a
+                href="https://www.youtube.com/@AntGameDev"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 px-4 py-3 rounded-lg bg-white text-ink font-semibold text-sm wb-btn"
+              >
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+                </svg>
+                <span>YouTube</span>
+              </a>
+            </div>
+
+            <!-- YouTube Window sized to match the full width of the CTA buttons row -->
+            <div class="mt-6 w-full rounded-2xl bg-white border-[1.5px] border-ink shadow-wb overflow-hidden">
+              <!-- Window Top Bar -->
+              <div class="px-3.5 py-2 bg-sticky border-b-[1.5px] border-ink flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                  <div class="flex items-center gap-1 shrink-0">
+                    <span class="w-2.5 h-2.5 rounded-full bg-red-500 border border-ink"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-marker border border-ink"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 border border-ink"></span>
+                  </div>
+                  <span data-i18n="hero.ytHeader" class="font-mono text-[11px] font-semibold text-ink truncate">
+                    Latest on YouTube • @AntGameDev
+                  </span>
+                </div>
+                <a
+                  id="yt-direct-link"
+                  href="https://www.youtube.com/watch?v=YFtwDDxpjaU"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-i18n="hero.ytWatch"
+                  class="font-mono text-[11px] font-semibold text-ink px-2 py-0.5 rounded bg-marker border border-ink hover:bg-markersoft transition-colors shrink-0"
+                >
+                  Watch ↗
+                </a>
+              </div>
+
+              <!-- Interactive 16:9 Click-to-Play Preview -->
+              <div id="yt-player-slot" class="relative w-full aspect-video bg-ink overflow-hidden group cursor-pointer" onclick="playLatestYouTube()">
+                <img
+                  id="yt-thumb-img"
+                  src="https://img.youtube.com/vi/YFtwDDxpjaU/hqdefault.jpg"
+                  alt="I Participated in my First Game Jam! | Code for a Cause"
+                  class="w-full h-full object-cover opacity-90 group-hover:scale-[1.02] transition-transform duration-200"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/20 to-transparent flex flex-col items-center justify-center p-4">
+                  <div class="w-12 h-12 rounded-full bg-marker border-[1.5px] border-ink shadow-wb-sm flex items-center justify-center group-hover:scale-110 transition-transform">
+                    <svg class="w-5 h-5 text-ink ml-0.5" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M8 5v14l11-7z" />
+                    </svg>
+                  </div>
+                  <div class="absolute bottom-2.5 left-3 right-3 flex items-center justify-between gap-2">
+                    <span id="yt-video-title" class="text-xs font-semibold text-white drop-shadow truncate">
+                      I Participated in my First Game Jam! | Code for a Cause
+                    </span>
+                    <span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-ink/80 text-marker border border-white/20 shrink-0">
+                      YouTube
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column (5 cols): Profile Snapshot -->
+        <div class="lg:col-span-5">
+          <div class="wb-card rounded-2xl p-6">
+            <div class="flex items-center justify-between gap-2 pb-4 border-b border-dashed border-ink/20">
+              <span data-i18n="snapshot.title" class="font-mono text-xs font-semibold uppercase tracking-wider text-ink">
+                Profile Snapshot
+              </span>
+              <span class="w-2.5 h-2.5 rounded-full bg-marker border border-ink"></span>
+            </div>
+
+            <div class="mt-4 space-y-3">
+              <div class="p-3.5 rounded-xl bg-sticky border border-ink/20">
+                <div data-i18n="snapshot.p1Title" class="font-mono text-[11px] font-semibold uppercase text-ink">
+                  01 / Production &amp; Agile Tracking
+                </div>
+                <p data-i18n="snapshot.p1Text" class="text-xs text-muted mt-1 leading-relaxed">
+                  Notion, sprints, budgets, live ops, stakeholder alignment, and risk tracking.
+                </p>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-board border border-ink/20">
+                <div data-i18n="snapshot.p2Title" class="font-mono text-[11px] font-semibold uppercase text-ink">
+                  02 / Technical &amp; Engine Fluency
+                </div>
+                <p data-i18n="snapshot.p2Text" class="text-xs text-muted mt-1 leading-relaxed">
+                  Unity, Unreal Engine, C#, rapid prototyping, GitHub, and Discord/Notion automation bots.
+                </p>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-board border border-ink/20">
+                <div data-i18n="snapshot.p3Title" class="font-mono text-[11px] font-semibold uppercase text-ink">
+                  03 / Creative &amp; Narrative Direction
+                </div>
+                <p data-i18n="snapshot.p3Text" class="text-xs text-muted mt-1 leading-relaxed">
+                  Multidisciplinary foundation across ICAN, Cours Florent, and Sorbonne Nouvelle.
+                </p>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-board border border-ink/20">
+                <div data-i18n="snapshot.p4Title" class="font-mono text-[11px] font-semibold uppercase text-ink">
+                  04 / Bilingual Native
+                </div>
+                <p data-i18n="snapshot.p4Text" class="text-xs text-muted mt-1 leading-relaxed">
+                  French (Native) &amp; English (Native) • Ready for international teams.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         3. SELECTED WORK SECTION (FILTERABLE 6-PROJECT GRID)
+    ====================================================================== -->
+    <section id="work" class="border-t-[1.5px] border-ink/15 py-16 sm:py-24">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div>
+            <span data-i18n="work.eyebrow" class="inline-block px-2.5 py-0.5 rounded bg-marker border border-ink font-mono text-[11px] font-semibold uppercase tracking-wider text-ink mb-3">
+              Selected Work
+            </span>
+            <h2 data-i18n="work.title" class="text-2xl sm:text-4xl font-bold text-ink">
+              Games, Production &amp; Live Events
+            </h2>
+            <p data-i18n="work.subtitle" class="text-sm sm:text-base text-muted mt-2 max-w-2xl">
+              Click any project to open the full breakdown with production notes, gameplay clips, and visual documentation.
+            </p>
+          </div>
+
+          <!-- Category Filters -->
+          <div class="flex flex-wrap items-center gap-2 shrink-0" role="group" aria-label="Filter projects">
+            <button type="button" data-filter="all" onclick="filterProjects('all')" data-i18n="filter.all" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer bg-marker text-ink border-[1.5px] border-ink shadow-wb-sm">
+              All
+            </button>
+            <button type="button" data-filter="games" onclick="filterProjects('games')" data-i18n="filter.games" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer bg-white text-muted border-[1.5px] border-ink/20 hover:border-ink hover:text-ink">
+              Games
+            </button>
+            <button type="button" data-filter="prod" onclick="filterProjects('prod')" data-i18n="filter.prod" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer bg-white text-muted border-[1.5px] border-ink/20 hover:border-ink hover:text-ink">
+              Production &amp; Events
+            </button>
+          </div>
+        </div>
+
+        <!-- 6 Case Study Cards (Populated by renderProjects()) -->
+        <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         4. EXPERIENCE & EDUCATION SECTION
+    ====================================================================== -->
+    <section id="experience" class="border-t-[1.5px] border-ink/15 py-16 sm:py-24">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-10">
+          <span data-i18n="exp.eyebrow" class="inline-block px-2.5 py-0.5 rounded bg-marker border border-ink font-mono text-[11px] font-semibold uppercase tracking-wider text-ink mb-3">
+            Track Record
+          </span>
+          <h2 data-i18n="exp.title" class="text-2xl sm:text-4xl font-bold text-ink">
+            Experience &amp; Education
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Work Experiences (7 cols) -->
+          <div class="lg:col-span-7">
+            <h3 data-i18n="exp.workHeading" class="font-mono text-xs font-semibold uppercase tracking-wider text-muted mb-4">
+              Experiences
+            </h3>
+            <div id="experience-list" class="space-y-4"></div>
+          </div>
+
+          <!-- Education (5 cols) -->
+          <div class="lg:col-span-5">
+            <h3 data-i18n="exp.eduHeading" class="font-mono text-xs font-semibold uppercase tracking-wider text-muted mb-4">
+              Education
+            </h3>
+            <div id="education-list" class="space-y-4"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         5. ABOUT, SKILLS, TOOLS & THINGS I LOVE
+    ====================================================================== -->
+    <section id="about" class="border-t-[1.5px] border-ink/15 py-16 sm:py-24">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-10">
+          <span data-i18n="about.eyebrow" class="inline-block px-2.5 py-0.5 rounded bg-marker border border-ink font-mono text-[11px] font-semibold uppercase tracking-wider text-ink mb-3">
+            About &amp; Toolkit
+          </span>
+          <h2 data-i18n="about.title" class="text-2xl sm:text-4xl font-bold text-ink">
+            Skills, Tools &amp; Things I Love
+          </h2>
+        </div>
+
+        <!-- Skills Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+          <div class="wb-card rounded-2xl p-6">
+            <h3 data-i18n="skills.prodTitle" class="font-mono text-xs font-semibold uppercase tracking-wider text-ink mb-4">
+              Project Management
+            </h3>
+            <div id="skills-prod" class="flex flex-wrap gap-2"></div>
+          </div>
+
+          <div class="wb-card rounded-2xl p-6">
+            <h3 data-i18n="skills.techTitle" class="font-mono text-xs font-semibold uppercase tracking-wider text-ink mb-4">
+              Technical &amp; Interactive Development
+            </h3>
+            <div id="skills-tech" class="flex flex-wrap gap-2"></div>
+          </div>
+        </div>
+
+        <!-- Tools Strip -->
+        <div class="wb-card rounded-2xl p-6 mb-6">
+          <h3 data-i18n="tools.title" class="font-mono text-xs font-semibold uppercase tracking-wider text-ink mb-4">
+            Tools
+          </h3>
+          <div class="flex flex-wrap gap-2.5">
+            <span class="px-3 py-1.5 rounded-lg bg-board border-[1.5px] border-ink font-mono text-xs font-semibold text-ink">Notion</span>
+            <span class="px-3 py-1.5 rounded-lg bg-board border-[1.5px] border-ink font-mono text-xs font-semibold text-ink">Miro</span>
+            <span class="px-3 py-1.5 rounded-lg bg-board border-[1.5px] border-ink font-mono text-xs font-semibold text-ink">Figma</span>
+            <span class="px-3 py-1.5 rounded-lg bg-board border-[1.5px] border-ink font-mono text-xs font-semibold text-ink">Unity</span>
+            <span class="px-3 py-1.5 rounded-lg bg-board border-[1.5px] border-ink font-mono text-xs font-semibold text-ink">Unreal Engine</span>
+            <span class="px-3 py-1.5 rounded-lg bg-board border-[1.5px] border-ink font-mono text-xs font-semibold text-ink">Blender</span>
+            <span class="px-3 py-1.5 rounded-lg bg-board border-[1.5px] border-ink font-mono text-xs font-semibold text-ink">Canva</span>
+            <span class="px-3 py-1.5 rounded-lg bg-board border-[1.5px] border-ink font-mono text-xs font-semibold text-ink">Adobe Suite</span>
+            <span class="px-3 py-1.5 rounded-lg bg-board border-[1.5px] border-ink font-mono text-xs font-semibold text-ink">Office Suite</span>
+            <span class="px-3 py-1.5 rounded-lg bg-board border-[1.5px] border-ink font-mono text-xs font-semibold text-ink">GitHub</span>
+          </div>
+        </div>
+
+        <!-- Things I Love (3 Sticky Notes) -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="wb-sticky rounded-2xl p-6">
+            <div class="font-mono text-[11px] font-semibold uppercase tracking-wider text-ink mb-2">
+              01 / <span data-i18n="love.c1Title">Content Creation</span>
+            </div>
+            <p data-i18n="love.c1Desc" class="text-sm text-muted leading-relaxed">
+              Devlogs &amp; streaming on AntGameDev (scriptwriting, editing, community), and another YouTube project coming soon.
+            </p>
+          </div>
+
+          <div class="wb-sticky rounded-2xl p-6">
+            <div class="font-mono text-[11px] font-semibold uppercase tracking-wider text-ink mb-2">
+              02 / <span data-i18n="love.c2Title">Sports</span>
+            </div>
+            <p data-i18n="love.c2Desc" class="text-sm text-muted leading-relaxed">
+              Basketball, bouldering, and gym.
+            </p>
+          </div>
+
+          <div class="wb-sticky rounded-2xl p-6">
+            <div class="font-mono text-[11px] font-semibold uppercase tracking-wider text-ink mb-2">
+              03 / <span data-i18n="love.c3Title">Arts</span>
+            </div>
+            <p data-i18n="love.c3Desc" class="text-sm text-muted leading-relaxed">
+              Theater &amp; cinema (writing, directing, acting) and music (instrumental composition, songwriting, covers).
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         6. CONTACT SECTION
+    ====================================================================== -->
+    <section id="contact" class="border-t-[1.5px] border-ink/15 py-16 sm:py-24">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="wb-card rounded-3xl p-8 sm:p-10 text-center bg-white">
+          <span data-i18n="contact.eyebrow" class="inline-block px-2.5 py-0.5 rounded bg-marker border border-ink font-mono text-[11px] font-semibold uppercase tracking-wider text-ink mb-4">
+            Contact
+          </span>
+          <h2 data-i18n="contact.title" class="text-2xl sm:text-4xl font-bold text-ink">
+            Let's coordinate your next production.
+          </h2>
+          <p data-i18n="contact.subtitle" class="text-sm sm:text-base text-muted mt-3">
+            Available 2026–2027 • On-site / Hybrid • France.
+          </p>
+
+          <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+            <a
+              id="contact-resume-link"
+              href="assets/EN-CV-Anthony-El-Khoury.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-marker text-ink font-semibold text-sm wb-btn"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+              </svg>
+              <span data-i18n="nav.resume">View Resume</span>
+            </a>
+
+            <a
+              href="mailto:antelkhoury@outlook.com"
+              onclick="copyEmail()"
+              class="inline-flex items-center gap-2 px-4 py-3 rounded-lg bg-white text-ink font-semibold text-sm wb-btn"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+              <span>antelkhoury@outlook.com</span>
+            </a>
+
+            <a
+              href="https://www.linkedin.com/in/ant-el-khoury-5296ba326/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-4 py-3 rounded-lg bg-white text-ink font-semibold text-sm wb-btn"
+            >
+              <span>LinkedIn</span>
+            </a>
+
+            <a
+              href="tel:+33644276553"
+              class="inline-flex items-center gap-2 px-4 py-3 rounded-lg bg-sticky text-ink font-mono text-xs sm:text-sm font-semibold wb-btn"
+            >
+              <span>(+33) 6 44 27 65 53</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t-[1.5px] border-ink bg-white py-6">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted">
+      <div class="flex items-center gap-2.5">
+        <div class="w-6 h-6 rounded-full bg-white border border-ink overflow-hidden flex items-center justify-center shrink-0">
+          <img
+            src="assets/logo.png"
+            alt="Anthony El Khoury Avatar"
+            class="w-full h-full object-contain p-0.5"
+            onerror="handleLogoFallback(this)"
+          />
+        </div>
+        <span data-i18n="footer.copy" class="font-medium text-ink">© 2026 Anthony El Khoury | Digital Project Manager &amp; Producer.</span>
+      </div>
+      <a href="#top" data-i18n="footer.top" class="font-mono hover:text-ink transition-colors">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       EDITORIAL CASE STUDY MODAL (INTERLEAVED TEXT → MEDIA → TEXT → MEDIA)
+  ====================================================================== -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-ink/55 modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="relative w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-2xl bg-white border-[1.5px] border-ink shadow-wb-lg flex flex-col">
+      <!-- Sticky Modal Header -->
+      <div class="sticky top-0 z-20 flex items-start justify-between gap-4 p-5 sm:p-6 bg-white/95 backdrop-blur-md border-b-[1.5px] border-ink">
+        <div>
+          <div id="modal-badge" class="inline-block px-2.5 py-0.5 rounded bg-marker border border-ink text-ink font-mono text-[11px] font-semibold mb-2"></div>
+          <h3 id="modal-title" class="text-xl sm:text-3xl font-bold text-ink"></h3>
+          <p id="modal-role" class="text-xs sm:text-sm font-semibold text-ink mt-1"></p>
+          <p id="modal-meta" class="font-mono text-[11px] text-muted mt-0.5"></p>
+          <a
+            id="modal-play-btn"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hidden mt-3 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-ink text-marker font-mono text-xs font-semibold border-[1.5px] border-ink hover:bg-marker hover:text-ink transition-colors shadow-wb-sm"
+          >
+            <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
+            <span id="modal-play-label">Play on Itch.io</span>
+          </a>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" onclick="navigateProject(-1)" aria-label="Previous project" class="p-2 rounded-lg bg-board border-[1.5px] border-ink text-ink hover:bg-marker transition-colors cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg>
+          </button>
+          <button type="button" onclick="navigateProject(1)" aria-label="Next project" class="p-2 rounded-lg bg-board border-[1.5px] border-ink text-ink hover:bg-marker transition-colors cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+          </button>
+          <button type="button" onclick="closeProjectModal()" aria-label="Close modal" class="p-2 rounded-lg bg-board border-[1.5px] border-ink text-ink hover:bg-marker transition-colors cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Modal Editorial Body -->
+      <div id="modal-body" class="p-5 sm:p-8 space-y-8 bg-board">
+        <!-- Dynamically populated -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Image Lightbox -->
+  <div id="lightbox" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-ink/85 modal-backdrop" onclick="closeLightbox()">
+    <button type="button" onclick="closeLightbox()" aria-label="Close image zoom" class="absolute top-4 right-4 p-2.5 rounded-lg bg-white border-[1.5px] border-ink text-ink hover:bg-marker cursor-pointer">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+    </button>
+    <img id="lightbox-img" src="" alt="Zoomed case study image" class="max-w-full max-h-[88vh] rounded-xl border-2 border-white shadow-2xl object-contain" onclick="event.stopPropagation()" />
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-lg bg-marker border-[1.5px] border-ink text-ink font-semibold text-xs sm:text-sm shadow-wb transition-all duration-300 toast-exit flex items-center gap-2">
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" /></svg>
+    <span id="toast-message">Email copied: antelkhoury@outlook.com</span>
+  </div>
+
+  <!-- =====================================================================
+       APPLICATION LOGIC
+  ====================================================================== -->
+  <script>
+    // -----------------------------------------------------------------------
+    // 1. RESILIENT ASSET LOADER & DYNAMIC YOUTUBE AUTO-UPDATER
+    // -----------------------------------------------------------------------
+    const ASSETS = {
+      'tab-title': ['assets/tab-title.jpeg', 'assets/tab-title.jpg', 'assets/tab-title.png'],
+      'tab-icon': ['assets/tab-icon.png', 'assets/tab-icon.jpeg', 'assets/tab-icon.jpg'],
+      'tab-loading': ['assets/tab-loading.gif', 'assets/tab-loading.png', 'assets/tab-loading.jpeg', 'assets/tab-loading.jpg'],
+      'tab-gameplay': ['assets/tab-gameplay.jpeg', 'assets/tab-gameplay.jpg', 'assets/tab-gameplay.png'],
+      'blockout-banner': ['assets/blockout-banner.png', 'assets/blockout-banner.jpeg', 'assets/blockout-banner.jpg'],
+      'blockout-proto': ['assets/blockout-proto.gif', 'assets/blockout-proto.png', 'assets/blockout-proto.jpeg', 'assets/blockout-proto.jpg'],
+      'blockout-icons': ['assets/blockout-icons.jpeg', 'assets/blockout-icons.jpg', 'assets/blockout-icons.png'],
+      'bloop-banner': ['assets/bloop-banner.png', 'assets/bloop-banner.jpeg', 'assets/bloop-banner.jpg'],
+      'lltk-banner': ['assets/lltk-banner.png', 'assets/lltk-banner.jpeg', 'assets/lltk-banner.jpg'],
+      'lltk-notes': ['assets/lltk-notes.jpeg', 'assets/lltk-notes.jpg', 'assets/lltk-notes.png'],
+      'lltk-deck': ['assets/lltk-deck.jpeg', 'assets/lltk-deck.jpg', 'assets/lltk-deck.png'],
+      'lltk-cards': ['assets/lltk-cards.jpeg', 'assets/lltk-cards.jpg', 'assets/lltk-cards.png'],
+      'prod-epics': ['assets/prod-epics.png', 'assets/prod-epics.jpeg', 'assets/prod-epics.jpg'],
+      'prod-sprints': ['assets/prod-sprints.jpeg', 'assets/prod-sprints.jpg', 'assets/prod-sprints.png'],
+      'prod-stories': ['assets/prod-stories.jpeg', 'assets/prod-stories.jpg', 'assets/prod-stories.png'],
+      'prod-bot': ['assets/prod-bot.png', 'assets/prod-bot.jpeg', 'assets/prod-bot.jpg'],
+      'ican-poster': ['assets/24 ICAN.jpg', 'assets/24 ICAN.jpeg', 'assets/24 ICAN.png', 'assets/24-ican.jpg', 'assets/24-ican.jpeg', 'assets/24-ican.png'],
+    };
+
+    function escapeAttr(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function smartImg(candidates, alt, className, fallbackLabel) {
+      const list = Array.isArray(candidates) && candidates.length ? candidates : [''];
+      const firstSrc = list[0];
+      const encodedList = escapeAttr(JSON.stringify(list));
+      const safeAlt = escapeAttr(alt || '');
+      const safeLabel = escapeAttr(fallbackLabel || alt || 'Asset');
+      return `<img src="${escapeAttr(firstSrc)}" alt="${safeAlt}" class="${className}" data-candidates="${encodedList}" data-idx="0" data-label="${safeLabel}" onerror="handleSmartImgError(this)" loading="lazy" />`;
+    }
+
+    function handleSmartImgError(imgEl) {
+      if (!imgEl) return;
+      try {
+        const list = JSON.parse(imgEl.dataset.candidates || '[]');
+        const nextIdx = parseInt(imgEl.dataset.idx || '0', 10) + 1;
+        if (nextIdx < list.length) {
+          imgEl.dataset.idx = String(nextIdx);
+          imgEl.src = list[nextIdx];
+          return;
+        }
+      } catch (e) {
+        // Ignore parse error and fall through to placeholder
+      }
+      if (imgEl.dataset.placeholderApplied) return;
+      imgEl.dataset.placeholderApplied = '1';
+      const label = encodeURIComponent((imgEl.dataset.label || 'Image').replace(/^assets\//, ''));
+      imgEl.src = `https://placehold.co/800x450/FFFBEB/18181B?text=${label}`;
+    }
+
+    // Paste your YouTube Channel ID (starts with "UC...") from youtube.com/account_advanced
+    // Once set, this widget automatically fetches your newest long-form upload (Shorts skipped)!
+    const YT_CHANNEL_ID = 'UCwiZm49zFSQG4wcCOO12E2g';
+    const YT_SKIP_SHORTS = true; // Uses YouTube's UULF long-form playlist feed to skip Shorts
+
+    // Instant fallback video (shown immediately while checking for newer uploads or if offline)
+    const LATEST_YT_VIDEO = {
+      id: 'YFtwDDxpjaU',
+      title: 'I Participated in my First Game Jam! | Code for a Cause',
+      url: 'https://www.youtube.com/watch?v=YFtwDDxpjaU',
+    };
+
+    function applyYouTubeCard(video) {
+      if (!video || !video.id) return;
+      LATEST_YT_VIDEO.id = video.id;
+      LATEST_YT_VIDEO.title = video.title || LATEST_YT_VIDEO.title;
+      LATEST_YT_VIDEO.url = video.url || `https://www.youtube.com/watch?v=${video.id}`;
+
+      const thumb = document.getElementById('yt-thumb-img');
+      const titleEl = document.getElementById('yt-video-title');
+      const directLink = document.getElementById('yt-direct-link');
+      if (thumb) {
+        thumb.src = `https://img.youtube.com/vi/${LATEST_YT_VIDEO.id}/hqdefault.jpg`;
+        thumb.alt = LATEST_YT_VIDEO.title;
+      }
+      if (titleEl) titleEl.textContent = LATEST_YT_VIDEO.title;
+      if (directLink) directLink.href = LATEST_YT_VIDEO.url;
+    }
+
+    function extractYouTubeId(text) {
+      if (!text) return null;
+      const m = String(text).match(/(?:yt:video:|v=|\/shorts\/|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+      return m ? m[1] : null;
+    }
+
+    async function fetchLatestYouTube() {
+      if (!YT_CHANNEL_ID || !YT_CHANNEL_ID.startsWith('UC')) return;
+
+      const cacheKey = `ant_yt_latest_v2_${YT_CHANNEL_ID}_${YT_SKIP_SHORTS ? 'long' : 'all'}`;
+      try {
+        const cached = JSON.parse(sessionStorage.getItem(cacheKey) || 'null');
+        if (cached && cached.id && Date.now() - cached.ts < 15 * 60 * 1000) {
+          applyYouTubeCard(cached);
+          return;
+        }
+      } catch (e) {}
+
+      // Replacing "UC" with "UULF" queries YouTube's official long-form-only playlist (skips all Shorts)
+      const rssUrl = YT_SKIP_SHORTS
+        ? `https://www.youtube.com/feeds/videos.xml?playlist_id=UULF${encodeURIComponent(YT_CHANNEL_ID.slice(2))}`
+        : `https://www.youtube.com/feeds/videos.xml?channel_id=${encodeURIComponent(YT_CHANNEL_ID)}`;
+
+      const saveAndApply = (vid) => {
+        if (!vid || !vid.id) return false;
+        applyYouTubeCard(vid);
+        try {
+          sessionStorage.setItem(cacheKey, JSON.stringify({ ...vid, ts: Date.now() }));
+        } catch (e) {}
+        return true;
+      };
+
+      // Primary: rss2json (fast JSON conversion of YouTube's official RSS feed)
+      try {
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), 5000);
+        const res = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rssUrl)}`, { signal: ctrl.signal });
+        clearTimeout(timer);
+        if (res.ok) {
+          const data = await res.json();
+          if (data && data.status === 'ok' && Array.isArray(data.items) && data.items.length) {
+            const pick = YT_SKIP_SHORTS
+              ? (data.items.find((item) => item.link && !item.link.includes('/shorts/')) || data.items[0])
+              : data.items[0];
+            const id = extractYouTubeId(pick.guid) || extractYouTubeId(pick.link);
+            if (saveAndApply({ id, title: pick.title, url: pick.link })) return;
+          }
+        }
+      } catch (e) {}
+
+      // Fallback: AllOrigins CORS proxy + native XML parser
+      try {
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), 5000);
+        const res = await fetch(`https://api.allorigins.win/raw?url=${encodeURIComponent(rssUrl)}`, { signal: ctrl.signal });
+        clearTimeout(timer);
+        if (res.ok) {
+          const xmlText = await res.text();
+          const doc = new DOMParser().parseFromString(xmlText, 'application/xml');
+          const entries = Array.from(doc.getElementsByTagName('entry'));
+          if (entries.length) {
+            const pick = YT_SKIP_SHORTS
+              ? (entries.find((el) => {
+                  const linkEl = el.getElementsByTagName('link')[0];
+                  const href = linkEl ? linkEl.getAttribute('href') || '' : '';
+                  return !href.includes('/shorts/');
+                }) || entries[0])
+              : entries[0];
+            const vidIdEl = pick.getElementsByTagName('yt:videoId')[0] || pick.getElementsByTagName('id')[0];
+            const titleEl = pick.getElementsByTagName('title')[0];
+            const linkEl = pick.getElementsByTagName('link')[0];
+            const href = linkEl ? linkEl.getAttribute('href') : '';
+            const id = (vidIdEl && vidIdEl.textContent.length === 11)
+              ? vidIdEl.textContent
+              : (extractYouTubeId(vidIdEl && vidIdEl.textContent) || extractYouTubeId(href));
+            saveAndApply({
+              id,
+              title: titleEl ? titleEl.textContent : LATEST_YT_VIDEO.title,
+              url: href || (id ? `https://www.youtube.com/watch?v=${id}` : LATEST_YT_VIDEO.url),
+            });
+          }
+        }
+      } catch (e) {}
+    }
+
+    function initYouTubeCard() {
+      applyYouTubeCard(LATEST_YT_VIDEO);
+      fetchLatestYouTube();
+    }
+
+    function playLatestYouTube() {
+      const slot = document.getElementById('yt-player-slot');
+      if (!slot || slot.dataset.playing === '1') return;
+      slot.dataset.playing = '1';
+      slot.removeAttribute('onclick');
+      slot.classList.remove('cursor-pointer', 'group');
+      slot.innerHTML = `
+        <iframe
+          class="w-full h-full border-0"
+          src="https://www.youtube-nocookie.com/embed/${LATEST_YT_VIDEO.id}?autoplay=1&rel=0"
+          title="${escapeAttr(LATEST_YT_VIDEO.title)}"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen
+        ></iframe>
+      `;
+    }
+
+    // -----------------------------------------------------------------------
+    // 2. BILINGUAL DICTIONARY (EN / FR, ZERO "GAME DESIGN" MENTIONS)
+    // -----------------------------------------------------------------------
+    const i18n = {
+      en: {
+        meta: {
+          title: 'Anthony El Khoury | Digital Project Manager & Producer',
+        },
+        nav: {
+          roleShort: 'Digital Project Manager & Producer',
+          work: 'Work',
+          experience: 'Experience',
+          about: 'About',
+          contact: 'Contact',
+          resume: 'View Resume',
+        },
+        hero: {
+          status: 'Available 2026–2027 • On-site / Hybrid • France',
+          headline: 'Digital Project Manager & Producer',
+          bio: 'Passionate about creative industries, I combine artistic vision with project management skills. Seeking an Assistant Project Manager internship to help coordinate the production of your video games or cultural events.',
+          ctaEmail: 'Email Me',
+          ytHeader: 'Latest on YouTube • @AntGameDev',
+          ytWatch: 'Watch ↗',
+        },
+        snapshot: {
+          title: 'Profile Snapshot',
+          p1Title: '01 / Production & Agile Tracking',
+          p1Text: 'Notion, sprints, budgets, live ops, stakeholder alignment, and risk tracking.',
+          p2Title: '02 / Technical & Engine Fluency',
+          p2Text: 'Unity, Unreal Engine, C#, rapid prototyping, GitHub, and Discord/Notion automation bots.',
+          p3Title: '03 / Creative & Narrative Direction',
+          p3Text: 'Multidisciplinary foundation across ICAN, Cours Florent, and Sorbonne Nouvelle.',
+          p4Title: '04 / Bilingual Native',
+          p4Text: 'French (Native) & English (Native) • Ready for international teams.',
+        },
+        work: {
+          eyebrow: 'Selected Work',
+          title: 'Games, Production & Live Events',
+          subtitle: 'Click any project to open the full breakdown with production notes, gameplay clips, and visual documentation.',
+          cta: 'Open Case Study →',
+          play: 'Play',
+          playFull: 'Play on Itch.io',
+        },
+        filter: {
+          all: 'All',
+          games: 'Games',
+          prod: 'Production & Events',
+        },
+        exp: {
+          eyebrow: 'Track Record',
+          title: 'Experience & Education',
+          workHeading: 'Experiences',
+          eduHeading: 'Education',
+        },
+        about: {
+          eyebrow: 'About & Toolkit',
+          title: 'Skills, Tools & Things I Love',
+        },
+        skills: {
+          prodTitle: 'Project Management',
+          techTitle: 'Technical & Interactive Development',
+        },
+        tools: {
+          title: 'Tools',
+        },
+        love: {
+          c1Title: 'Content Creation',
+          c1Desc: 'Devlogs & streaming on AntGameDev (scriptwriting, editing, community), and another YouTube project coming soon.',
+          c2Title: 'Sports',
+          c2Desc: 'Basketball, bouldering, and gym.',
+          c3Title: 'Arts',
+          c3Desc: 'Theater & cinema (writing, directing, acting) and music (instrumental composition, songwriting, covers).',
+        },
+        contact: {
+          eyebrow: 'Contact',
+          title: "Let's coordinate your next production.",
+          subtitle: 'Available 2026–2027 • On-site / Hybrid • France.',
+        },
+        footer: {
+          copy: '© 2026 Anthony El Khoury | Digital Project Manager & Producer.',
+          top: 'Back to top ↑',
+        },
+        modal: {
+          outcomes: 'Key Outcomes',
+          postMortem: 'Post-Mortem',
+          pmWorked: 'What Worked',
+          pmNext: 'Next Time',
+        },
+        toast: {
+          copied: 'Email copied: antelkhoury@outlook.com',
+        },
+      },
+      fr: {
+        meta: {
+          title: 'Anthony El Khoury | Chef de Projet Digital & Producer',
+        },
+        nav: {
+          roleShort: 'Chef de Projet Digital & Producer',
+          work: 'Projets',
+          experience: 'Expériences',
+          about: 'À propos',
+          contact: 'Contact',
+          resume: 'Voir le CV',
+        },
+        hero: {
+          status: 'Disponible 2026–2027 • Présentiel / Hybride • France',
+          headline: 'Chef de Projet Digital & Producer',
+          bio: "Passionné par les industries créatives, je combine vision artistique et maîtrise du suivi de projet. Je recherche un stage d'assistant chef de projet pour coordonner la production de vos projets de jeu vidéo ou vos événements culturels.",
+          ctaEmail: "M'écrire",
+          ytHeader: 'Dernière vidéo YouTube • @AntGameDev',
+          ytWatch: 'Voir ↗',
+        },
+        snapshot: {
+          title: 'Aperçu du Profil',
+          p1Title: '01 / Production & Suivi Agile',
+          p1Text: 'Notion, sprints, budgets, opérations live, alignement équipes et gestion des risques.',
+          p2Title: '02 / Maîtrise Technique & Moteurs',
+          p2Text: 'Unity, Unreal Engine, C#, prototypage rapide, GitHub et bots Discord/Notion.',
+          p3Title: '03 / Direction Créative & Narrative',
+          p3Text: 'Parcours pluridisciplinaire entre ICAN, Cours Florent et Sorbonne Nouvelle.',
+          p4Title: '04 / Bilingue Natif',
+          p4Text: 'Français (Natif) & Anglais (Natif) • Prêt pour des équipes internationales.',
+        },
+        work: {
+          eyebrow: 'Projets Sélectionnés',
+          title: 'Jeux, Production & Événements Live',
+          subtitle: 'Cliquez sur un projet pour ouvrir son étude de cas complète avec notes de production, vidéos et visuels.',
+          cta: "Ouvrir l'étude de cas →",
+          play: 'Jouer',
+          playFull: 'Jouer sur Itch.io',
+        },
+        filter: {
+          all: 'Tous',
+          games: 'Jeux',
+          prod: 'Production & Événements',
+        },
+        exp: {
+          eyebrow: 'Parcours',
+          title: 'Expériences & Formation',
+          workHeading: 'Expériences',
+          eduHeading: 'Formation',
+        },
+        about: {
+          eyebrow: 'À propos & Outils',
+          title: "Compétences, Outils & Centres d'intérêt",
+        },
+        skills: {
+          prodTitle: 'Gestion de projet',
+          techTitle: 'Développement Technique & Interactif',
+        },
+        tools: {
+          title: 'Outils',
+        },
+        love: {
+          c1Title: 'Création de contenu',
+          c1Desc: 'Devlogs & streaming sur AntGameDev (écriture, montage, communauté), et un autre projet YouTube bientôt disponible.',
+          c2Title: 'Sports',
+          c2Desc: 'Basket-ball, escalade et salle de sport.',
+          c3Title: 'Arts',
+          c3Desc: "Théâtre & cinéma (écriture, mise en scène, jeu d'acteur) et musique (composition instrumentale, écriture, covers).",
+        },
+        contact: {
+          eyebrow: 'Contact',
+          title: 'Coordonnons votre prochaine production.',
+          subtitle: 'Disponible 2026–2027 • Présentiel / Hybride • France.',
+        },
+        footer: {
+          copy: '© 2026 Anthony El Khoury | Chef de Projet Digital & Producer.',
+          top: 'Haut de page ↑',
+        },
+        modal: {
+          outcomes: 'Résultats Clés',
+          postMortem: 'Post-Mortem',
+          pmWorked: 'Ce qui a fonctionné',
+          pmNext: 'Pour la suite',
+        },
+        toast: {
+          copied: 'Email copié : antelkhoury@outlook.com',
+        },
+      },
+    };
+
+    // -----------------------------------------------------------------------
+    // 3. 6 CASE STUDIES: INTERLEAVED EDITORIAL STRUCTURE (TEXT -> MEDIA)
+    // -----------------------------------------------------------------------
+    const projectsData = [
+      {
+        id: 'tab',
+        category: 'games',
+        year: '2026',
+        playUrl: 'https://gamedevant.itch.io/totally-accurate-burnout',
+        badge: { en: 'Winner • ICAN x MSI Game Jam', fr: 'Vainqueur • Game Jam ICAN x MSI' },
+        title: { en: 'TAB: Totally Accurate Burn-out', fr: 'TAB : Totally Accurate Burn-out' },
+        role: { en: 'Project Lead • Producer • Programmer', fr: 'Chef de Projet • Producer • Programmeur' },
+        meta: { en: '48h Sprint • Team of 6 • Unity / C#', fr: 'Sprint 48h • Équipe de 6 • Unity / C#' },
+        thumbKey: 'tab-title',
+        heroBannerKey: 'tab-title',
+        pitch: {
+          en: 'Satirical desktop rage game built in 48 hours. Directed creative alignment, coded Unity/C# mechanics, and aligned 6 teammates to win 1st place without crunch.',
+          fr: 'Jeu satirique de bureau créé en 48h. Pilotage créatif, code Unity/C# et alignement de 6 personnes pour remporter la 1ère place sans crunch.',
+        },
+        sections: [
+          {
+            heading: { en: '1. Project Context & Creative Alignment', fr: '1. Contexte & Alignement Créatif' },
+            text: {
+              en: 'Built during the 48-hour ICAN x MSI Game Jam, TAB turns workplace overload into a chaotic retro desktop interface. As Project Lead, I locked the core satirical tone early so every visual, audio cue, and interaction reinforced the same comedic tension.',
+              fr: "Réalisé lors de la Game Jam ICAN x MSI (48h), TAB transforme la surcharge mentale en bureau rétro chaotique. En tant que Chef de Projet, j'ai verrouillé le ton satirique dès le départ pour unifier visuels, son et interactions.",
+            },
+            media: {
+              type: 'image',
+              assetKey: 'tab-icon',
+              compact: true,
+              bg: 'bg-gradient-to-br from-sky-100 to-blue-200 p-6',
+              caption: { en: 'TAB Keycap Emblem: Minimalist visual anchor for the project identity.', fr: 'Emblème Touche TAB : Repère visuel minimaliste du projet.' },
+            },
+          },
+          {
+            heading: { en: '2. 48h Scoping & Pipeline Discipline', fr: '2. Cadrage 48h & Discipline de Pipeline' },
+            text: {
+              en: 'With a newly formed 6-person team, I broke the 48 hours into strict micro-milestones and enforced a hard feature freeze. Clear ownership across programming, UI, sound, and video kept the build stable and eliminated crunch.',
+              fr: "Avec une équipe de 6 personnes nouvellement formée, j'ai découpé les 48h en micro-jalons stricts avec un feature freeze ferme. Des responsabilités claires entre code, UI, son et vidéo ont garanti un build stable sans crunch.",
+            },
+            media: {
+              type: 'image',
+              assetKey: 'tab-loading',
+              caption: { en: 'Fake-OS loading bar & keyboard-mashing tension loop.', fr: 'Barre de chargement OS simulée et boucle de tension clavier.' },
+            },
+          },
+          {
+            heading: { en: '3. Unity / C# Execution & Live-Action Integration', fr: '3. Exécution Unity / C# & Intégration Live-Action' },
+            text: {
+              en: 'I programmed the multi-window desktop interactions in Unity (C#) and directed live-action pop-up video interruptions embedded directly inside the OS windows to escalate the comedic pacing.',
+              fr: "J'ai programmé les interactions multi-fenêtres sous Unity (C#) et dirigé l'intégration de pop-ups vidéo live-action directement dans les fenêtres du bureau pour accélérer le rythme comique.",
+            },
+            media: {
+              type: 'image',
+              assetKey: 'tab-gameplay',
+              caption: { en: 'Multi-window desktop gameplay with live-action video pop-ups.', fr: 'Gameplay bureau multi-fenêtres avec pop-ups vidéo live-action.' },
+            },
+          },
+        ],
+        postMortem: {
+          worked: {
+            en: 'Frequent team check-ins kept the vision consistent and boosted morale as everyone saw the game come together. Enforcing real breaks and full nights of sleep kept quality high without crunch.',
+            fr: "Des points réguliers ont maintenu la vision cohérente et le moral haut en voyant le jeu prendre forme. Imposer de vraies pauses et des nuits complètes a évité tout crunch.",
+          },
+          next: {
+            en: 'The team clicked smoothly from start to finish. Next time, I would reserve an earlier buffer for blind playtesting to fine-tune difficulty pacing before submission.',
+            fr: "L'équipe s'est très bien entendue du début à la fin. La prochaine fois, je garderais un créneau plus tôt pour des playtests à l'aveugle afin d'affiner la difficulté avant le rendu.",
+          },
+        },
+        outcomes: {
+          en: ['1st Place Jury Award', 'Zero-Crunch 48h Delivery', '6-Person Team Aligned'],
+          fr: ['1ère Place Prix du Jury', 'Livraison 48h Sans Crunch', 'Équipe de 6 Alignée'],
+        },
+      },
+      {
+        id: 'blockout',
+        category: 'games',
+        year: '2025',
+        playUrl: 'https://gamedevant.itch.io/witchcraft-blockout',
+        badge: { en: 'Winner • ICAN Lyon Game Jam', fr: 'Vainqueur • Game Jam ICAN Lyon' },
+        title: { en: 'Witchcraft Blockout', fr: 'Witchcraft Blockout' },
+        role: { en: 'Producer • Project Lead • Programmer', fr: 'Producer • Chef de Projet • Programmeur' },
+        meta: { en: 'Versus Party Game • 2–4 Players • Unity • 5 Days', fr: 'Party Game Versus • 2–4 Joueurs • Unity • 5 Jours' },
+        thumbKey: 'blockout-banner',
+        heroBannerKey: 'blockout-banner',
+        pitch: {
+          en: 'Competitive 2–4 player party game on a destructible island arena. Led 5-day sprint execution from Unity greybox prototype to jam-winning multiplayer build.',
+          fr: "Party game compétitif 2–4 joueurs sur une arène destructible. Pilotage d'un sprint de 5 jours du prototype Unity au build multijoueur vainqueur.",
+        },
+        sections: [
+          {
+            heading: { en: '1. Creative Direction & Competitive Loop', fr: '1. Direction Créative & Boucle Compétitive' },
+            text: {
+              en: 'Designed for immediate couch-multiplayer readability: 2 to 4 players battle on a shrinking destructible island where every thrown block reshapes the arena and forces split-second positioning.',
+              fr: "Pensé pour une lisibilité immédiate en multijoueur local : 2 à 4 joueurs s'affrontent sur une île destructible où chaque bloc lancé modifie l'arène en temps réel.",
+            },
+            media: {
+              type: 'video',
+              sources: [
+                'assets/blockout-video.mp4',
+                'assets/blockout-video..mp4',
+                'assets/8N7NQcGhc5tcrD8gNRDhYzFw.mp4',
+              ],
+              poster: 'assets/blockout-banner.png',
+              caption: { en: 'In-engine multiplayer gameplay footage (Unity).', fr: 'Vidéo de gameplay multijoueur dans Unity.' },
+            },
+          },
+          {
+            heading: { en: '2. Rapid Unity Prototyping & Core Systems', fr: '2. Prototypage Rapide Unity & Systèmes' },
+            text: {
+              en: 'On Day 1, I built a playable greybox in Unity 6 to validate movement feel, block-grabbing physics, and arena proportions before committing art assets.',
+              fr: "Dès le jour 1, j'ai monté un prototype greybox jouable sous Unity 6 pour valider les déplacements, la physique des blocs et les proportions de l'arène avant la production graphique.",
+            },
+            media: {
+              type: 'image',
+              assetKey: 'blockout-proto',
+              caption: { en: 'Early Unity 6 greybox prototype testing 4-player arena layout.', fr: "Prototype greybox Unity 6 testant l'arène à 4 joueurs." },
+            },
+          },
+          {
+            heading: { en: '3. Feature Scoping & Power-Up Modifiers', fr: '3. Cadrage des Features & Power-Ups' },
+            text: {
+              en: 'To keep the 5-day scope realistic while maximizing replayability, we scoped down to 5 distinct power-up modifiers (TNT, Shooting Star, Brick Wall, Fire, Knockback) with clear iconography.',
+              fr: 'Pour tenir le délai de 5 jours tout en maximisant la rejouabilité, nous avons cadré 5 modificateurs distincts (TNT, Étoile, Mur, Feu, Recul) avec une iconographie immédiatement lisible.',
+            },
+            media: {
+              type: 'image',
+              assetKey: 'blockout-icons',
+              caption: { en: 'Final 5 power-up icons scoped and balanced for match pacing.', fr: 'Les 5 icônes de power-ups cadrés et équilibrés pour le rythme.' },
+            },
+          },
+        ],
+        postMortem: {
+          worked: {
+            en: 'Early greybox prototyping was key, and since this was our second group project, we scoped realistically from day one.',
+            fr: "Le prototypage rapide dès le début a été décisif : comme c'était notre deuxième projet de groupe, nous avons su cadrer le scope de façon réaliste.",
+          },
+          next: {
+            en: 'We spent hours trying to fix a tricky block-physics bug when simplifying the mechanic solved it cleanly. Next time, cut or simplify root issues early instead of over-fixing.',
+            fr: "Nous avons passé des heures sur un bug de physique de blocs alors que simplifier la mécanique réglait tout. La prochaine fois : couper ou simplifier plus tôt.",
+          },
+        },
+        outcomes: {
+          en: ['1st Place Game Jam Winner', '5-Day Playable PC Build', '2–4 Player Local Versus'],
+          fr: ['Vainqueur Game Jam', 'Build PC Jouable en 5 Jours', 'Versus Local 2–4 Joueurs'],
+        },
+      },
+      {
+        id: 'bloop',
+        category: 'games',
+        year: '2025',
+        playUrl: 'https://gamedevant.itch.io/bloop-journey',
+        badge: { en: 'Co-op Tower Defense • 1 Month', fr: 'Tower Defense Coop • 1 Mois' },
+        title: { en: 'Bloop Journey', fr: 'Bloop Journey' },
+        role: { en: 'Producer • Systems & Product Lead', fr: 'Producer • Lead Systèmes & Produit' },
+        meta: { en: 'Co-op Tower Defense • 2–4 Players • Unity • 1 Month', fr: 'Tower Defense Coop • 2–4 Joueurs • Unity • 1 Mois' },
+        thumbKey: 'bloop-banner',
+        thumbBg: 'bg-gradient-to-br from-amber-100 via-yellow-100 to-orange-100',
+        thumbClass: 'w-full h-full object-contain p-3',
+        heroBannerKey: 'bloop-banner',
+        heroBg: 'bg-gradient-to-br from-amber-100 via-yellow-100 to-orange-100',
+        heroClass: 'w-full max-h-[340px] object-contain p-4 sm:p-6 block',
+        pitch: {
+          en: '1-month co-op tower defense where 2–4 players defend a crashed spaceship by physically hauling ammo to turrets against escalating alien waves.',
+          fr: "Tower defense coopératif réalisé en 1 mois où 2 à 4 joueurs défendent un vaisseau écrasé en ravitaillant physiquement les tourelles face aux vagues ennemies.",
+        },
+        sections: [
+          {
+            heading: { en: '1. Production Leadership & Co-op Direction', fr: '1. Leadership Production & Direction Coop' },
+            text: {
+              en: 'I aligned engineering, 2D/3D art, and audio around a high-pressure co-op loop where players must communicate constantly to keep turrets loaded and protect the ship.',
+              fr: "J'ai aligné le code, l'art 2D/3D et le son autour d'une boucle coopérative tendue où les joueurs doivent communiquer en permanence pour alimenter les tourelles et protéger le vaisseau.",
+            },
+            media: {
+              type: 'video',
+              sources: [
+                'assets/bloop-video.mp4',
+                'assets/bloop-video..mp4',
+                'assets/a4HqCavn0NwM5Oi3IBxlHFMqUQ.mp4',
+              ],
+              poster: 'assets/bloop-banner.png',
+              caption: { en: 'Live co-op gameplay showing ammo hauling, NO AMMO alerts, and wave combat.', fr: 'Gameplay coopératif montrant le ravitaillement, les alertes NO AMMO et les vagues.' },
+            },
+          },
+          {
+            heading: { en: '2. 4-Week Milestone Pacing & Technical Integration', fr: '2. Jalons sur 4 Semaines & Intégration Technique' },
+            text: {
+              en: 'Structured the 1-month production into four weekly deliverables to guarantee a stable jury build:',
+              fr: "Structuration de la production d'un mois en quatre jalons hebdomadaires pour garantir un build jury stable :",
+            },
+            bullets: {
+              en: [
+                'Week 1 (Core Hauling Prototype): Validated movement, ammo pickup, and turret reload loops in Unity.',
+                'Week 2 (Wave Spawning & Balancing): Tuned enemy health, turret fire rates, and ammo economy for 2–4 players.',
+                'Week 3 (UI/UX & Visual Feedback Alignment): Integrated NO AMMO indicators, range rings, and health bars for instant co-op readability.',
+                'Week 4 (Polish, Audio & Stability): Bug-fixing, VFX pass, and final Unity build packaging.',
+              ],
+              fr: [
+                'Semaine 1 (Prototype Core) : Validation des déplacements, du transport de munitions et du rechargement dans Unity.',
+                "Semaine 2 (Vagues & Équilibrage) : Ajustement des PV ennemis, cadences de tir et économie de munitions pour 2–4 joueurs.",
+                'Semaine 3 (UI/UX & Lisibilité) : Intégration des alertes NO AMMO, zones de portée et barres de vie.',
+                'Semaine 4 (Polish, Son & Stabilité) : Correction de bugs, passe VFX et export final Unity.',
+              ],
+            },
+          },
+        ],
+        postMortem: {
+          worked: {
+            en: 'Adapting to our first month-long production was tough after starting formal tracking late, but decisive re-scoping and feature prioritization got us back on schedule.',
+            fr: "S'adapter à notre premier projet d'un mois a été exigeant après un démarrage tardif du suivi, mais un recadrage clair et la priorisation des features ont permis de rattraper le retard.",
+          },
+          next: {
+            en: 'We invested heavily in the FTUE/UX before finishing core balance, which left parts of the game feeling unfair. Next time, lock the core loop first before polishing onboarding.',
+            fr: "Nous avons beaucoup investi dans le FTUE/UX avant de finaliser l'équilibrage global, rendant certains passages injustes. La prochaine fois : verrouiller le cœur du jeu avant le tutoriel.",
+          },
+        },
+        outcomes: {
+          en: ['4-Week Milestone Delivery', '2–4 Player Co-op Build', 'Unified UI & Audio Feedback'],
+          fr: ['Livraison sur 4 Jalons', 'Build Coopératif 2–4 Joueurs', 'Retours UI & Audio Unifiés'],
+        },
+      },
+      {
+        id: 'lltk',
+        category: 'games',
+        year: '2024',
+        badge: { en: 'Social Deduction Card Game', fr: 'Jeu de Cartes à Déduction Sociale' },
+        title: { en: 'Long Live The King (LLTK: Froggenburg)', fr: 'Long Live The King (LLTK : Froggenburg)' },
+        role: { en: 'Project Lead • Producer • Print Production', fr: 'Chef de Projet • Producer • Production Print' },
+        meta: { en: '3–4 Players • ~20 min • Team of 3', fr: '3–4 Joueurs • ~20 min • Équipe de 3' },
+        thumbKey: 'lltk-banner',
+        thumbBg: 'bg-gradient-to-br from-purple-100 via-violet-100 to-amber-100',
+        thumbClass: 'w-full h-full object-contain p-3',
+        heroBannerKey: 'lltk-banner',
+        heroBg: 'bg-gradient-to-br from-purple-100 via-violet-100 to-amber-100',
+        heroClass: 'w-full max-h-[340px] object-contain p-4 sm:p-6 block',
+        pitch: {
+          en: 'Physical social deduction & bluffing card game set in Froggenburg. Led paper prototyping, faction combo balancing, art direction across 18 cards, and physical print production.',
+          fr: 'Jeu de cartes physique de bluff et déduction sociale à Froggenburg. Prototypage papier, équilibrage des factions, direction artistique sur 18 cartes et production print.',
+        },
+        sections: [
+          {
+            heading: { en: '1. Concept Architecture & Paper Prototyping', fr: '1. Architecture du Concept & Prototypage Papier' },
+            text: {
+              en: 'Mapped hidden objectives, faction synergies, and the Crown tie-breaker mechanic on paper first so we could iterate rapidly on rules before committing illustration time.',
+              fr: "Cartographie sur papier des objectifs cachés, synergies de factions et de la mécanique de Couronne afin d'itérer vite sur les règles avant de lancer les illustrations.",
+            },
+            media: {
+              type: 'image',
+              assetKey: 'lltk-notes',
+              caption: { en: 'Handwritten systems map and victory condition iterations.', fr: 'Feuille de travail manuscrite et itérations des conditions de victoire.' },
+            },
+          },
+          {
+            heading: { en: '2. Playtesting, Balancing & Full Deck Structure', fr: '2. Playtests, Équilibrage & Structure du Deck' },
+            text: {
+              en: 'Balanced 3 distinct factions, Royal powers, and Joker interactions across 18 unique illustrated cards, plus concise player-aid cards ("Les Combos" & "Aide de Jeu") for 3-minute onboarding.',
+              fr: "Équilibrage de 3 factions, pouvoirs royaux et cartes Joker sur 18 cartes illustrées uniques, accompagnées de cartes d'aide (« Les Combos » & « Aide de Jeu ») pour une prise en main en 3 minutes.",
+            },
+            media: {
+              type: 'image',
+              assetKey: 'lltk-deck',
+              caption: { en: 'Complete 18-card print sheet with faction color-coding and combo reference.', fr: 'Planche complète des 18 cartes avec code couleur par faction et aide de jeu.' },
+            },
+          },
+          {
+            heading: { en: '3. Physical Print Production & Table Validation', fr: '3. Production Print & Validation sur Table' },
+            text: {
+              en: 'Managed bleed specs, card-back alignment, and physical printing to run live 3–4 player table sessions validating the ~20-minute match pacing.',
+              fr: 'Gestion des fonds perdus, alignement des dos et impression physique pour valider le rythme des parties (~20 min) en conditions réelles à 3–4 joueurs.',
+            },
+            media: {
+              type: 'image',
+              assetKey: 'lltk-cards',
+              caption: { en: 'Printed LLTK: Froggenburg cards in live playtesting.', fr: 'Cartes LLTK : Froggenburg imprimées en session de test.' },
+            },
+          },
+        ],
+        postMortem: {
+          worked: {
+            en: 'Our very first project, before any project management classes, so we adapted on the fly with a simple to-do list and fast paper prototypes that kept iteration effortless.',
+            fr: "Notre tout premier projet, avant même nos cours de gestion de projet : une to-do list simple et un prototypage papier rapide ont permis d'itérer très facilement.",
+          },
+          next: {
+            en: 'Balancing took the bulk of our time, though solid early foundations gave us enough runway. Next time, schedule structured playtest milestones earlier to speed up tuning.',
+            fr: "L'équilibrage a pris le plus de temps, même si de bonnes bases dès le départ nous ont laissé de la marge. La prochaine fois : planifier des jalons de playtest plus tôt.",
+          },
+        },
+        outcomes: {
+          en: ['18 Print-Ready Illustrated Cards', 'Balanced 3-Faction System', 'Validated ~20-Min Loop'],
+          fr: ['18 Cartes Illustrées Prêtes au Print', 'Système 3 Factions Équilibré', 'Boucle Validée de ~20 Min'],
+        },
+      },
+      {
+        id: 'prod',
+        category: 'prod',
+        year: '2025–2026',
+        badge: { en: 'Production Pipeline • Notion / Discord / Scrum', fr: 'Pipeline Production • Notion / Discord / Scrum' },
+        title: { en: 'Agile Production & Roadmap Management', fr: 'Production Agile & Gestion de Roadmap' },
+        role: { en: 'Lead Producer • Pipeline & Tooling Architect', fr: 'Lead Producer • Architecte Pipeline & Outils' },
+        meta: { en: 'Year-Long Project • 13 Sprints • Automated Bot', fr: 'Projet Annuel • 13 Sprints • Bot Automatisé' },
+        thumbKey: 'prod-epics',
+        thumbBg: 'bg-[#191919]',
+        heroBannerKey: null,
+        pitch: {
+          en: 'Studio-grade Notion production architecture built for a year-long game project: Epics roadmap, 13-sprint budget tracking in €, Stories Kanban, and a custom Notion-to-Discord bot.',
+          fr: "Architecture de production Notion conçue pour un projet annuel : roadmap d'Epics, suivi budgétaire sur 13 sprints en €, Kanban Stories et bot Discord sur-mesure.",
+        },
+        sections: [
+          {
+            heading: { en: '1. Macro Roadmap & Epics Timeline', fr: '1. Roadmap Macro & Timeline des Epics' },
+            text: {
+              en: 'Structured high-level milestones (Proof of Concept, Playtest Focus Mode, Soutenance) on a visual timeline so every discipline can see upcoming dependencies weeks in advance.',
+              fr: 'Structuration des jalons majeurs (Proof of Concept, Playtest Focus Mode, Soutenance) sur une timeline visuelle pour anticiper les dépendances inter-pôles.',
+            },
+            media: {
+              type: 'image',
+              assetKey: 'prod-epics',
+              caption: { en: 'Notion Epics Roadmap tracking PoC, Playtest, and Soutenance milestones.', fr: 'Roadmap Notion des Epics suivant les jalons PoC, Playtest et Soutenance.' },
+            },
+          },
+          {
+            heading: { en: '2. Sprint Planning, Goals & Budget Tracking', fr: '2. Planning des Sprints, Objectifs & Budget' },
+            text: {
+              en: 'Built a 13-sprint relational database connecting sprint goals, linked stories, and automated cost calculations (€) to monitor burn rate and scope realism.',
+              fr: 'Base relationnelle sur 13 sprints reliant objectifs, stories et calcul automatique des coûts (€) pour suivre le budget et le réalisme du scope.',
+            },
+            media: {
+              type: 'image',
+              assetKey: 'prod-sprints',
+              caption: { en: '13-Sprint table with sprint goals, linked stories, and automated € cost rollups.', fr: 'Tableau 13 Sprints avec objectifs, stories liées et suivi automatique des coûts en €.' },
+            },
+          },
+          {
+            heading: { en: '3. Daily Velocity & Kanban Execution', fr: '3. Vélocité Quotidienne & Exécution Kanban' },
+            text: {
+              en: 'Set up a 6-column Stories board (Blocked, Not started, In progress, Under review, Rework, Done) with story-point estimates to surface bottlenecks immediately.',
+              fr: 'Tableau Stories en 6 colonnes (Blocked, Not started, In progress, Under review, Rework, Done) avec estimations pour détecter immédiatement les blocages.',
+            },
+            media: {
+              type: 'image',
+              assetKey: 'prod-stories',
+              caption: { en: 'Active Sprint Kanban board with clear status columns and assignees.', fr: 'Tableau Kanban de sprint actif avec colonnes de statut et responsables.' },
+            },
+          },
+          {
+            heading: { en: '4. Custom Workflow Automation: Notion to Discord Bot', fr: '4. Automatisation Sur-Mesure : Bot Notion vers Discord' },
+            text: {
+              en: 'Developed "Notion Traker by Ant", a custom Discord bot connected to the Notion API that automatically posts a review alert whenever a story moves to "Under Review".',
+              fr: 'Développement de « Notion Traker by Ant », un bot Discord connecté à l’API Notion qui poste automatiquement une alerte dès qu’une tâche passe en « Under Review ».',
+            },
+            media: {
+              type: 'image',
+              assetKey: 'prod-bot',
+              compact: true,
+              bg: 'bg-[#1E1F22] p-4',
+              caption: { en: 'Automated Discord notification triggered when a task enters "Under Review".', fr: 'Notification Discord déclenchée automatiquement lors du passage en « Under Review ».' },
+            },
+          },
+        ],
+        postMortem: {
+          worked: {
+            en: 'The interactive Notion workspace and Discord bot gave quieter teammates a low-friction way to share progress and kept every update visible across the team.',
+            fr: "L'espace Notion interactif et le bot Discord ont aidé les membres plus réservés à partager leur avancée facilement, tout en rendant les mises à jour visibles par tous.",
+          },
+          next: {
+            en: 'Conflicting class and internship schedules made live daily stand-ups impossible, so pivoting to async text check-ins on Notion/Discord kept full visibility and let me jump on a quick call whenever someone was stuck.',
+            fr: "Entre stages et cours, les dailies en direct étaient impossibles : passer sur des points écrits asynchrones via Notion et Discord m'a permis de suivre la prod et d'appeler directement un membre en cas de blocage.",
+          },
+        },
+        outcomes: {
+          en: ['13-Sprint Budgeted Roadmap', 'Custom Notion-to-Discord Bot', 'Zero-Friction Async Tracking'],
+          fr: ['Roadmap Budgétée sur 13 Sprints', 'Bot Notion vers Discord Sur-Mesure', 'Suivi Asynchrone Fluide'],
+        },
+      },
+      {
+        id: 'ican24',
+        category: 'prod',
+        year: '2024',
+        badge: { en: 'Live Event Production • 24h Non-Stop', fr: 'Production Événementielle • 24h Non-Stop' },
+        title: { en: '24h ICAN', fr: '24h ICAN' },
+        role: { en: 'Event Producer • Operations Lead • Live Host', fr: 'Event Producer • Resp. Opérations • Animateur Live' },
+        meta: { en: '24h Non-Stop • 7 Floors • ICAN Paris • 2024', fr: '24h Non-Stop • 7 Étages • ICAN Paris • 2024' },
+        thumbKey: 'ican-poster',
+        thumbClass: 'w-full h-full object-cover object-[center_20%]',
+        heroBannerKey: null,
+        pitch: {
+          en: 'End-to-end production, 7-floor campus privatization, budgeting, technical streaming setup, and live hosting of a 24-hour non-stop campus event at ICAN Paris.',
+          fr: "Pilotage de A à Z, privatisation sur 7 étages, budget, régie streaming et animation en direct d'un événement campus continu de 24h à l'ICAN Paris.",
+        },
+        sections: [
+          {
+            heading: { en: '1. Institutional Liaison & Campus Privatization', fr: '1. Liaison Institutionnelle & Privatisation du Campus' },
+            text: {
+              en: 'Secured a full 24-hour campus takeover across 7 floors by acting as the primary point of contact between the student organizing team, school administration, and central headquarters to validate safety protocols, building access, and official authorizations ahead of launch.',
+              fr: "Obtention de la privatisation complète du campus sur 7 étages pendant 24h en assurant la liaison entre l'équipe organisatrice, la direction de l'école et le siège central (protocoles de sécurité, accès et autorisations).",
+            },
+            media: {
+              type: 'image',
+              assetKey: 'ican-poster',
+              posterFrame: true,
+              caption: { en: 'Official 24h ICAN Gaming Event poster (May 16–17, 24h non-stop).', fr: "Affiche officielle de l'événement 24h ICAN (16–17 mai, 24h non-stop)." },
+            },
+          },
+          {
+            heading: { en: '2. Budget, Logistics & Technical Streaming Setup', fr: '2. Budget, Logistique & Régie Streaming' },
+            text: {
+              en: 'Managed the overall event budget, coordinated day-and-night catering logistics for participants and staff, and oversaw the full installation and testing of the live streaming and A/V broadcast rig.',
+              fr: 'Gestion du budget global, coordination de la restauration jour et nuit pour les participants et le staff, ainsi que l’installation et les tests complets de la régie audiovisuelle et streaming.',
+            },
+          },
+          {
+            heading: { en: '3. Live Show Direction, Games & Hosting', fr: '3. Direction de Show, Jeux & Animation Live' },
+            text: {
+              en: 'Structured the interactive 24-hour entertainment schedule (games, quizzes, community segments) and hosted live on stage and on stream to keep both on-site participants and online viewers engaged through the night.',
+              fr: "Conception du conducteur interactif sur 24h (jeux, quiz, segments communautaires) et animation en direct sur scène et en stream pour maintenir l'énergie toute la nuit.",
+            },
+          },
+          {
+            heading: { en: '4. On-Site Team Leadership Under High Pressure', fr: '4. Leadership Terrain Sous Haute Pression' },
+            text: {
+              en: 'Supervised and coordinated volunteer and organizing shifts across all 7 floors, managing fatigue, tight transitions, and live technical adjustments with smooth handovers and zero broadcast downtime.',
+              fr: 'Coordination des équipes organisatrices et bénévoles sur les 7 étages, gestion des relèves, transitions serrées et imprévus techniques en temps réel avec zéro coupure de diffusion.',
+            },
+          },
+        ],
+        postMortem: {
+          worked: {
+            en: 'My first IRL event production, and the first time multiple ICAN classes united for a single 24-hour live campus event. Proud of pulling the entire operation off end-to-end.',
+            fr: "Premier projet événementiel IRL et première fois que plusieurs promos de l'ICAN se réunissaient sur un même direct de 24h. Très fier d'avoir mené toute l'opération à bien.",
+          },
+          next: {
+            en: 'The schedule was both too rigid and front-loaded (out of fear people would tire out), making the final hours weaker. Next time, spread flagship activities evenly and add dedicated rest and transition blocks so people can rotate.',
+            fr: "Le planning était à la fois trop rigide et trop concentré au début (par peur de la fatigue), affaiblissant les dernières heures. La prochaine fois : répartir les temps forts et intégrer des plages de pause et de transition pour permettre les rotations.",
+          },
+        },
+        outcomes: {
+          en: ['7-Floor Campus Privatization', 'Zero Broadcast Downtime', 'Full Budget & Live Show Delivered'],
+          fr: ['Privatisation 7 Étages', 'Zéro Coupure du Direct', 'Budget & Show Live Livrés'],
+        },
+      },
+    ];
+
+    // -----------------------------------------------------------------------
+    // 4. EXPERIENCE, EDUCATION & SKILLS (EXACT RESUMES, ZERO "GAME DESIGN")
+    // -----------------------------------------------------------------------
+    const experienceData = [
+      {
+        company: 'Scando Cie',
+        period: { en: 'Mar – Jul 2026', fr: 'Mars – Juil 2026' },
+        role: { en: 'Assistant Project Manager (Internship)', fr: 'Assistant chef de projet (Stage)' },
+        bullets: {
+          en: [
+            'Project management and logistical tracking for multiple productions at the Avignon Festival.',
+            'Active sales and booking outreach across French theaters and programmers.',
+            'Management of emailing and cold-calling campaigns to invite industry professionals and book tour dates.',
+            'Website design, creation of a cohesive visual identity, and writing of artistic sales decks.',
+          ],
+          fr: [
+            "Pilotage opérationnel et suivi logistique de plusieurs productions pour le Festival d'Avignon.",
+            'Prospection active et vente de spectacles auprès des théâtres et programmateurs sur tout le territoire français.',
+            "Gestion des campagnes de mailing et phoning pour l'invitation des professionnels et la signature de nouvelles dates.",
+            "Design du site web, création d'une identité visuelle cohérente et rédaction des dossiers artistiques de vente.",
+          ],
+        },
+      },
+      {
+        company: 'La Tête Dans Les Nuages',
+        period: { en: 'Jun – Nov 2025', fr: 'Juin – Nov 2025' },
+        role: { en: 'Customer Service (Permanent)', fr: 'Assistant clientèle (CDI)' },
+        bullets: {
+          en: [
+            'Welcomed and supervised visitor groups (B2B, birthdays, team buildings) while managing crowd flow and priorities.',
+            'Personalized customer advice, upselling offers to increase average order value, POS cash handling, and booking management.',
+            'Prompt conflict resolution in a fast-paced environment, customer loyalty building, and strict adherence to venue safety procedures.',
+          ],
+          fr: [
+            'Accueil et encadrement de groupes (B2B, anniversaires, team buildings) avec gestion des priorités et du flux de public.',
+            'Conseil personnalisé, valorisation des offres pour développer le panier moyen, gestion de la caisse et des réservations.',
+            "Résolution rapide des réclamations en environnement dynamique, fidélisation et respect des protocoles de sécurité de l'établissement.",
+          ],
+        },
+      },
+      {
+        company: 'EONOOS',
+        period: { en: 'Jun – Aug 2025', fr: 'Juin – Août 2025' },
+        role: { en: 'Systems & Interactive Producer on Trames (Internship)', fr: 'Producer Systèmes & Interactif sur Trames (Stage)' },
+        bullets: {
+          en: [
+            'Market research and competitive benchmarking of successful titles in the genre.',
+            'Core gameplay mechanics architecture, including system balance and player progression.',
+            'Rulebook documentation and complex system structuring for maximum clarity and accessibility.',
+            'Creation of engaging narrative structures and world-building elements to reinforce gameplay systems.',
+          ],
+          fr: [
+            'Étude de marché et benchmarking de différents jeux à succès du milieu.',
+            "Architecture des mécaniques de jeu principales, incluant l'équilibrage et la progression du système.",
+            'Rédaction de manuels de règles et structuration des mécaniques complexes pour plus de clarté et d’accessibilité.',
+            'Développement de structures narratives captivantes et d’éléments de world-building pour soutenir les mécaniques de jeu.',
+          ],
+        },
+      },
+      {
+        company: 'SENSAS',
+        period: { en: 'Dec 2024 – Mar 2025', fr: 'Déc 2024 – Mars 2025' },
+        role: { en: 'Game Master (Internship)', fr: 'Game Master en Escape Room (Stage)' },
+        bullets: {
+          en: [
+            'Player reception, group immersion, and dynamic storytelling adjustments to deliver a seamless, memorable experience.',
+            'Real-time remote communication and problem-solving to unblock high-pressure scenarios.',
+            'Fast-paced room resets and crowd flow management under strict time constraints.',
+            'Customer feedback gathering to iterate on puzzle flow and enhance recommendation rates.',
+          ],
+          fr: [
+            'Accueil, immersion des groupes et adaptation dynamique de la narration pour garantir une expérience mémorable et fluide.',
+            'Dialogue constant à distance via une communication claire et réactive pour débloquer des situations complexes sous pression.',
+            'Coordination de la remise à zéro rapide des salles et gestion des flux de groupes dans un timing très serré.',
+            "Collecte des retours clients et contribution à l'amélioration des énigmes pour optimiser le taux de recommandation.",
+          ],
+        },
+      },
+    ];
+
+    const educationData = [
+      {
+        school: 'ICAN',
+        period: { en: 'In progress', fr: 'En cours' },
+        degree: { en: 'Bachelor in Digital Design', fr: 'Bachelor Designer Numérique' },
+        bullets: {
+          en: [
+            'Art direction, interactive systems, and agile project management.',
+            'Game prototyping, technical documentation, art bibles, and team pipeline tracking.',
+          ],
+          fr: [
+            'Direction artistique, systèmes interactifs et gestion de projet agile.',
+            'Prototypage de jeux, documentation technique, bibles graphiques et suivi de production en équipe.',
+          ],
+        },
+      },
+      {
+        school: 'Cours Florent',
+        period: { en: '2023 – 2024', fr: '2023 – 2024' },
+        degree: { en: 'Acting & Theater Certificate', fr: "Formation de l'Acteur / Brevet théâtral" },
+        bullets: {
+          en: [
+            'Acting technique, actor directing, and dramatic writing.',
+            'Public speaking, stress management, and live active listening.',
+          ],
+          fr: [
+            "Travail de l'interprétation, direction d'acteurs et écriture dramatique.",
+            'Aisance orale en public, gestion du stress et écoute active en direct.',
+          ],
+        },
+      },
+      {
+        school: 'Sorbonne Nouvelle',
+        period: { en: '2023 – 2024', fr: '2023 – 2024' },
+        degree: { en: 'Bachelor Year 1 (L1) Film Studies', fr: 'Licence 1 Études Cinématographiques' },
+        bullets: {
+          en: [
+            'Screenwriting, dramaturgy, technical breakdown (shot listing), and audiovisual critique.',
+            'Narrative analysis, visual culture, and editorial precision.',
+          ],
+          fr: [
+            'Écriture de scénario, dramaturgie, découpage technique et critique audiovisuelle.',
+            'Analyse narrative, culture visuelle et rigueur rédactionnelle.',
+          ],
+        },
+      },
+    ];
+
+    const skillsData = {
+      prod: {
+        en: ['Production planning & tracking', 'Branding', 'Pitch decks', 'Benchmarking & research', 'Problem-solving', 'Team coordination', 'Campaign emailing', 'Budgeting'],
+        fr: ['Planification & suivi de production', 'Branding', 'Pitch decks', 'Benchmarking & veille', 'Résolution de problèmes', "Coordination d'équipe", 'Campagnes emailing', 'Budgétisation'],
+      },
+      tech: {
+        en: ['Systems & level prototyping', 'Rapid prototyping', 'UI / UX', 'World-building & narrative', 'Art direction', 'Sound design', 'Game art', 'Engine integration (Unity / Unreal)'],
+        fr: ['Prototypage systèmes & niveaux', 'Prototypage rapide', 'UI / UX', 'World-building & narration', 'Direction artistique', 'Sound design', 'Game art', 'Intégration moteur (Unity / Unreal)'],
+      },
+    };
+
+    // -----------------------------------------------------------------------
+    // 5. STATE & BILINGUAL ENGINE
+    // -----------------------------------------------------------------------
+    let currentLang = localStorage.getItem('ant_wb_lang') || 'en';
+    let currentFilter = 'all';
+    let activeProjectId = null;
+
+    function getNested(obj, path) {
+      return path.split('.').reduce((acc, key) => (acc && acc[key] !== undefined ? acc[key] : null), obj);
+    }
+
+    function updateResumeLinks() {
+      const file = currentLang === 'fr' ? 'FR-CV-Anthony-El-Khoury.pdf' : 'EN-CV-Anthony-El-Khoury.pdf';
+      const href = `assets/${file}`;
+      ['nav-resume-link', 'mobile-resume-link', 'hero-resume-link', 'contact-resume-link'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.setAttribute('href', href);
+        }
+      });
+    }
+
+    function setLanguage(lang) {
+      currentLang = lang === 'fr' ? 'fr' : 'en';
+      localStorage.setItem('ant_wb_lang', currentLang);
+      document.documentElement.lang = currentLang;
+      document.title = i18n[currentLang].meta.title;
+
+      const btnEn = document.getElementById('lang-en');
+      const btnFr = document.getElementById('lang-fr');
+      if (currentLang === 'en') {
+        btnEn.className = 'px-2.5 py-1 rounded-full font-mono text-xs font-semibold transition-all cursor-pointer bg-marker text-ink';
+        btnFr.className = 'px-2.5 py-1 rounded-full font-mono text-xs font-semibold transition-all cursor-pointer text-muted hover:text-ink';
+      } else {
+        btnFr.className = 'px-2.5 py-1 rounded-full font-mono text-xs font-semibold transition-all cursor-pointer bg-marker text-ink';
+        btnEn.className = 'px-2.5 py-1 rounded-full font-mono text-xs font-semibold transition-all cursor-pointer text-muted hover:text-ink';
+      }
+
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const val = getNested(i18n[currentLang], el.getAttribute('data-i18n'));
+        if (val) el.textContent = val;
+      });
+
+      updateResumeLinks();
+      updateFilterButtons();
+      renderProjects();
+      renderExperience();
+      renderEducation();
+      renderSkills();
+
+      if (activeProjectId) {
+        openProjectModal(activeProjectId);
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // 6. RENDER PAGE SECTIONS
+    // -----------------------------------------------------------------------
+    function updateFilterButtons() {
+      document.querySelectorAll('.filter-btn').forEach((btn) => {
+        const f = btn.getAttribute('data-filter');
+        if (f === currentFilter) {
+          btn.className = 'filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer bg-marker text-ink border-[1.5px] border-ink shadow-wb-sm';
+        } else {
+          btn.className = 'filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer bg-white text-muted border-[1.5px] border-ink/20 hover:border-ink hover:text-ink';
+        }
+      });
+    }
+
+    function filterProjects(category) {
+      currentFilter = category;
+      updateFilterButtons();
+      renderProjects();
+    }
+
+    function renderProjects() {
+      const grid = document.getElementById('projects-grid');
+      const list = currentFilter === 'all'
+        ? projectsData
+        : projectsData.filter((p) => p.category === currentFilter);
+
+      grid.innerHTML = list.map((p) => {
+        const imgCls = p.thumbClass || 'w-full h-full object-cover';
+        const thumbBg = p.thumbBg || 'bg-board';
+        return `
+          <article onclick="openProjectModal('${p.id}')" class="wb-card rounded-2xl p-5 flex flex-col justify-between cursor-pointer group">
+            <div>
+              <div class="w-full h-44 rounded-xl overflow-hidden border-[1.5px] border-ink ${thumbBg} mb-4 flex items-center justify-center">
+                ${smartImg(ASSETS[p.thumbKey], p.title[currentLang], imgCls + ' group-hover:scale-[1.03] transition-transform duration-200', ASSETS[p.thumbKey][0])}
+              </div>
+
+              <div class="flex items-start justify-between gap-2 mb-2.5">
+                <span class="px-2 py-0.5 rounded bg-marker border border-ink text-ink font-mono text-[10px] font-semibold">
+                  ${p.badge[currentLang]}
+                </span>
+                <div class="flex flex-col items-end gap-1.5 shrink-0">
+                  <span class="font-mono text-[11px] text-muted">${p.year}</span>
+                  ${p.playUrl ? `
+                    <a
+                      href="${p.playUrl}"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onclick="event.stopPropagation()"
+                      class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-ink text-marker font-mono text-[10px] font-semibold border border-ink hover:bg-marker hover:text-ink transition-colors shadow-wb-sm"
+                    >
+                      <svg class="w-2.5 h-2.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                      <span>${i18n[currentLang].work.play}</span>
+                    </a>
+                  ` : ''}
+                </div>
+              </div>
+
+              <h3 class="text-lg font-bold text-ink leading-snug">
+                ${p.title[currentLang]}
+              </h3>
+              <p class="text-xs font-semibold text-ink/85 mt-1">
+                ${p.role[currentLang]}
+              </p>
+              <p class="text-xs text-muted mt-2.5 leading-relaxed">
+                ${p.pitch[currentLang]}
+              </p>
+            </div>
+
+            <div class="mt-5 pt-3.5 border-t border-dashed border-ink/20 flex items-center justify-between text-xs font-semibold text-ink">
+              <span>${i18n[currentLang].work.cta}</span>
+              <span class="font-mono text-[10px] text-muted">${p.meta[currentLang].split('•')[0].trim()}</span>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderExperience() {
+      document.getElementById('experience-list').innerHTML = experienceData.map((item) => `
+        <div class="wb-card rounded-2xl p-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
+            <h4 class="text-base font-bold text-ink">${item.company}</h4>
+            <span class="font-mono text-[11px] font-medium text-ink bg-sticky border border-ink/40 px-2 py-0.5 rounded w-fit">${item.period[currentLang]}</span>
+          </div>
+          <div class="text-xs sm:text-sm font-semibold text-ink/85 mt-1">${item.role[currentLang]}</div>
+          <ul class="mt-3 space-y-1.5 text-xs sm:text-sm text-muted">
+            ${item.bullets[currentLang].map((b) => `
+              <li class="flex items-start gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-marker border border-ink mt-1.5 shrink-0"></span>
+                <span class="leading-relaxed">${b}</span>
+              </li>
+            `).join('')}
+          </ul>
+        </div>
+      `).join('');
+    }
+
+    function renderEducation() {
+      document.getElementById('education-list').innerHTML = educationData.map((item) => `
+        <div class="wb-card rounded-2xl p-5">
+          <div class="flex items-center justify-between gap-2">
+            <h4 class="text-base font-bold text-ink">${item.school}</h4>
+            <span class="font-mono text-[11px] text-muted">${item.period[currentLang]}</span>
+          </div>
+          <div class="text-xs sm:text-sm font-semibold text-ink mt-1">
+            <span class="bg-markersoft px-1.5 py-0.5 rounded">${item.degree[currentLang]}</span>
+          </div>
+          <ul class="mt-2.5 space-y-1.5 text-xs sm:text-sm text-muted">
+            ${item.bullets[currentLang].map((b) => `
+              <li class="flex items-start gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-ink/50 mt-1.5 shrink-0"></span>
+                <span class="leading-relaxed">${b}</span>
+              </li>
+            `).join('')}
+          </ul>
+        </div>
+      `).join('');
+    }
+
+    function renderSkills() {
+      document.getElementById('skills-prod').innerHTML = skillsData.prod[currentLang].map((s) => `
+        <span class="px-2.5 py-1 rounded-lg bg-white border-[1.5px] border-ink text-xs font-medium text-ink shadow-wb-sm">${s}</span>
+      `).join('');
+
+      document.getElementById('skills-tech').innerHTML = skillsData.tech[currentLang].map((s) => `
+        <span class="px-2.5 py-1 rounded-lg bg-sticky border-[1.5px] border-ink text-xs font-medium text-ink shadow-wb-sm">${s}</span>
+      `).join('');
+    }
+
+    // -----------------------------------------------------------------------
+    // 7. EDITORIAL CASE STUDY MODAL (TEXT → MEDIA → TEXT → MEDIA)
+    // -----------------------------------------------------------------------
+    function renderSectionMedia(media) {
+      if (!media) return '';
+
+      if (media.type === 'video') {
+        return `
+          <figure class="mt-4 rounded-xl overflow-hidden bg-white border-[1.5px] border-ink shadow-wb-sm">
+            <video autoplay loop muted playsinline controls preload="auto" poster="${media.poster || ''}" class="w-full max-h-[440px] bg-black block">
+              ${media.sources.map((src) => `<source src="${src}" type="video/mp4" />`).join('')}
+            </video>
+            ${media.caption ? `<figcaption class="px-4 py-2.5 text-xs font-mono text-muted border-t border-ink/15 bg-white">${media.caption[currentLang]}</figcaption>` : ''}
+          </figure>
+        `;
+      }
+
+      if (media.type === 'image') {
+        const candidates = ASSETS[media.assetKey] || [media.src];
+        const wrapperClass = media.compact ? 'max-w-md mx-auto' : 'w-full';
+        const containerBg = media.bg ? media.bg : (media.posterFrame ? 'bg-[#0f172a]' : 'bg-board');
+        const imgCls = 'w-full h-auto max-h-[460px] object-contain group-hover:scale-[1.01] transition-transform duration-200';
+        const imgTag = smartImg(candidates, media.caption ? media.caption[currentLang] : '', imgCls, candidates[0]);
+
+        return `
+          <figure class="mt-4 ${wrapperClass} rounded-xl overflow-hidden bg-white border-[1.5px] border-ink shadow-wb-sm cursor-zoom-in group" onclick="openLightboxFromFigure(this)">
+            <div class="${containerBg} flex items-center justify-center overflow-hidden">
+              ${imgTag}
+            </div>
+            ${media.caption ? `<figcaption class="px-4 py-2.5 text-xs font-mono text-muted border-t border-ink/15 bg-white">${media.caption[currentLang]}</figcaption>` : ''}
+          </figure>
+        `;
+      }
+
+      return '';
+    }
+
+    function openProjectModal(projectId) {
+      const p = projectsData.find((item) => item.id === projectId);
+      if (!p) return;
+      activeProjectId = projectId;
+
+      document.getElementById('modal-badge').textContent = p.badge[currentLang];
+      document.getElementById('modal-title').textContent = p.title[currentLang];
+      document.getElementById('modal-role').textContent = p.role[currentLang];
+      document.getElementById('modal-meta').textContent = p.meta[currentLang];
+
+      const modalPlayBtn = document.getElementById('modal-play-btn');
+      const modalPlayLabel = document.getElementById('modal-play-label');
+      if (p.playUrl) {
+        modalPlayBtn.href = p.playUrl;
+        modalPlayLabel.textContent = i18n[currentLang].work.playFull;
+        modalPlayBtn.classList.remove('hidden');
+        modalPlayBtn.classList.add('inline-flex');
+      } else {
+        modalPlayBtn.classList.add('hidden');
+        modalPlayBtn.classList.remove('inline-flex');
+      }
+
+      const heroBg = p.heroBg || 'bg-white';
+      const heroCls = p.heroClass || 'w-full max-h-[380px] object-cover block';
+      const heroHTML = p.heroBannerKey ? `
+        <div class="rounded-2xl overflow-hidden border-[1.5px] border-ink ${heroBg} shadow-wb-sm cursor-zoom-in flex items-center justify-center" onclick="openLightboxFromFigure(this)">
+          ${smartImg(ASSETS[p.heroBannerKey], p.title[currentLang], heroCls, ASSETS[p.heroBannerKey][0])}
+        </div>
+      ` : '';
+
+      const sectionsHTML = p.sections.map((sec) => `
+        <section class="p-5 sm:p-6 rounded-2xl bg-white border-[1.5px] border-ink shadow-wb-sm">
+          <h4 class="text-base sm:text-lg font-bold text-ink">${sec.heading[currentLang]}</h4>
+          <p class="text-sm sm:text-[15px] text-muted mt-2 leading-relaxed">${sec.text[currentLang]}</p>
+          ${sec.bullets ? `
+            <ul class="mt-3.5 space-y-2 text-sm text-muted">
+              ${sec.bullets[currentLang].map((b) => `
+                <li class="flex items-start gap-2.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-marker border border-ink mt-2 shrink-0"></span>
+                  <span class="leading-relaxed">${b}</span>
+                </li>
+              `).join('')}
+            </ul>
+          ` : ''}
+          ${renderSectionMedia(sec.media)}
+        </section>
+      `).join('');
+
+      document.getElementById('modal-body').innerHTML = `
+        ${heroHTML}
+
+        <div class="space-y-6">
+          ${sectionsHTML}
+        </div>
+
+        ${p.postMortem ? `
+          <section class="p-5 sm:p-6 rounded-2xl bg-sticky border-[1.5px] border-ink shadow-wb-sm">
+            <div class="flex items-center justify-between gap-2 pb-3 mb-4 border-b border-dashed border-ink/20">
+              <h4 class="font-mono text-xs font-semibold uppercase tracking-wider text-ink">${i18n[currentLang].modal.postMortem}</h4>
+              <span class="w-2.5 h-2.5 rounded-full bg-marker border border-ink"></span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="p-4 rounded-xl bg-white border border-ink/20">
+                <div class="flex items-center gap-2 font-mono text-[11px] font-semibold uppercase text-ink mb-1.5">
+                  <span class="w-2 h-2 rounded-full bg-emerald-500 border border-ink shrink-0"></span>
+                  <span>${i18n[currentLang].modal.pmWorked}</span>
+                </div>
+                <p class="text-xs sm:text-sm text-muted leading-relaxed">${p.postMortem.worked[currentLang]}</p>
+              </div>
+              <div class="p-4 rounded-xl bg-white border border-ink/20">
+                <div class="flex items-center gap-2 font-mono text-[11px] font-semibold uppercase text-ink mb-1.5">
+                  <span class="w-2 h-2 rounded-full bg-marker border border-ink shrink-0"></span>
+                  <span>${i18n[currentLang].modal.pmNext}</span>
+                </div>
+                <p class="text-xs sm:text-sm text-muted leading-relaxed">${p.postMortem.next[currentLang]}</p>
+              </div>
+            </div>
+          </section>
+        ` : ''}
+
+        <div class="pt-4 border-t border-dashed border-ink/20">
+          <h4 class="font-mono text-[11px] uppercase tracking-wider font-semibold text-muted mb-2.5">${i18n[currentLang].modal.outcomes}</h4>
+          <div class="flex flex-wrap gap-2">
+            ${p.outcomes[currentLang].map((o) => `
+              <span class="px-2.5 py-1 rounded-md bg-sticky border border-ink text-xs font-semibold text-ink">${o}</span>
+            `).join('')}
+          </div>
+        </div>
+      `;
+
+      const modal = document.getElementById('project-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+
+      // Trigger reliable muted autoplay for dynamically injected gameplay videos
+      modal.querySelectorAll('video[autoplay]').forEach((v) => {
+        v.muted = true;
+        v.play().catch(() => {});
+      });
+    }
+
+    function navigateProject(direction) {
+      if (!activeProjectId) return;
+      const idx = projectsData.findIndex((p) => p.id === activeProjectId);
+      const nextIdx = (idx + direction + projectsData.length) % projectsData.length;
+      openProjectModal(projectsData[nextIdx].id);
+    }
+
+    function closeProjectModal() {
+      activeProjectId = null;
+      const modal = document.getElementById('project-modal');
+      modal.querySelectorAll('video').forEach((v) => v.pause());
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function openLightboxFromFigure(containerEl) {
+      const imgEl = containerEl.querySelector('img');
+      if (!imgEl || !imgEl.src) return;
+      openLightbox(imgEl.src);
+    }
+
+    function openLightbox(src) {
+      const img = document.getElementById('lightbox-img');
+      img.src = src;
+      const lb = document.getElementById('lightbox');
+      lb.classList.remove('hidden');
+      lb.classList.add('flex');
+    }
+
+    function closeLightbox() {
+      const lb = document.getElementById('lightbox');
+      lb.classList.add('hidden');
+      lb.classList.remove('flex');
+    }
+
+    // -----------------------------------------------------------------------
+    // 8. CLIPBOARD TOAST & INTERACTIONS
+    // -----------------------------------------------------------------------
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = msg;
+      toast.classList.remove('toast-exit');
+      toast.classList.add('toast-enter');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('toast-enter');
+        toast.classList.add('toast-exit');
+      }, 2800);
+    }
+
+    function copyEmail() {
+      const email = 'antelkhoury@outlook.com';
+      const ta = document.createElement('textarea');
+      ta.value = email;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'absolute';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(i18n[currentLang].toast.copied);
+      } catch (e) {
+        showToast(email);
+      }
+      document.body.removeChild(ta);
+    }
+
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const menuIconOpen = document.getElementById('menu-icon-open');
+    const menuIconClose = document.getElementById('menu-icon-close');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const hidden = mobileMenu.classList.contains('hidden');
+      mobileMenu.classList.toggle('hidden');
+      menuIconOpen.classList.toggle('hidden', hidden);
+      menuIconClose.classList.toggle('hidden', !hidden);
+    });
+
+    document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        menuIconOpen.classList.remove('hidden');
+        menuIconClose.classList.add('hidden');
+      });
+    });
+
+    // Backdrop & Keyboard Listeners
+    document.getElementById('project-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'project-modal') closeProjectModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        const lb = document.getElementById('lightbox');
+        if (!lb.classList.contains('hidden')) {
+          closeLightbox();
+        } else {
+          closeProjectModal();
+        }
+      }
+    });
+
+    // Initialize
+    initYouTubeCard();
+    setLanguage(currentLang);
+  </script>
+</body>
+</html>
