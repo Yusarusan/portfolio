@@ -1,4 +1,3 @@
-
 <!--
 ================================================================================
   ANTHONY (ANT) EL KHOURY | DIGITAL PROJECT MANAGER & PRODUCER PORTFOLIO (index.html)
@@ -19,6 +18,9 @@
   - assets/logo-ican.png
   - assets/logo-florent.png
   - assets/logo-sorbonne.png
+
+  [0. STARPOD: RUSH (CURRENT FINAL YEAR PROJECT)]
+  - assets/starpod-banner.png          (auto-fallback: .jpg / .jpeg / .webp)
 
   [1. TAB: TOTALLY ACCURATE BURN-OUT]
   - assets/tab-title.jpg
@@ -124,6 +126,13 @@
       box-shadow: 4.5px 4.5px 0px #18181B;
     }
 
+    /* Locked / In-Progress Whiteboard Card */
+    .wb-card-locked {
+      background-color: #FFFFFF;
+      border: 1.5px dashed #18181B;
+      box-shadow: 3px 3px 0px #18181B;
+    }
+
     /* Sticky Note Callout */
     .wb-sticky {
       background-color: #FFFBEB;
@@ -149,6 +158,28 @@
     .wb-btn:active {
       transform: translate(1px, 1px);
       box-shadow: 1px 1px 0px #18181B;
+    }
+
+    /* Page Load Entrance Animation (Depth & Stagger) */
+    @keyframes wbBoardSettle {
+      0% {
+        opacity: 0;
+        transform: translateY(16px) scale(0.985);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    .wb-reveal {
+      opacity: 0;
+      animation: wbBoardSettle 0.55s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms) forwards;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .wb-reveal {
+        opacity: 1;
+        animation: none;
+      }
     }
 
     /* Highlighter Sweep */
@@ -335,7 +366,7 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
 
         <!-- Left Column (7 cols) -->
-        <div class="lg:col-span-7">
+        <div class="lg:col-span-7 wb-reveal" style="--reveal-delay: 40ms;">
           <!-- Status Pill -->
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border-[1.5px] border-ink shadow-wb-sm font-mono text-xs text-ink mb-6">
             <span class="relative flex h-2 w-2">
@@ -411,7 +442,7 @@
             </div>
 
             <!-- YouTube Window sized to match the full width of the CTA buttons row -->
-            <div class="mt-6 w-full rounded-2xl bg-white border-[1.5px] border-ink shadow-wb overflow-hidden">
+            <div class="mt-6 w-full rounded-2xl bg-white border-[1.5px] border-ink shadow-wb overflow-hidden wb-reveal" style="--reveal-delay: 220ms;">
               <!-- Window Top Bar -->
               <div class="px-3.5 py-2 bg-sticky border-b-[1.5px] border-ink flex items-center justify-between gap-2">
                 <div class="flex items-center gap-2 min-w-0">
@@ -465,7 +496,7 @@
         </div>
 
         <!-- Right Column (5 cols): Profile Snapshot -->
-        <div class="lg:col-span-5">
+        <div class="lg:col-span-5 wb-reveal" style="--reveal-delay: 140ms;">
           <div class="wb-card rounded-2xl p-6">
             <div class="flex items-center justify-between gap-2 pb-4 border-b border-dashed border-ink/20">
               <span data-i18n="snapshot.title" class="font-mono text-xs font-semibold uppercase tracking-wider text-ink">
@@ -517,11 +548,11 @@
     </section>
 
     <!-- =====================================================================
-         3. SELECTED WORK SECTION (FILTERABLE 6-PROJECT GRID)
+         3. SELECTED WORK SECTION (FILTERABLE 7-PROJECT GRID)
     ====================================================================== -->
     <section id="work" class="border-t-[1.5px] border-ink/15 py-16 sm:py-24">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 wb-reveal" style="--reveal-delay: 260ms;">
           <div>
             <span data-i18n="work.eyebrow" class="inline-block px-2.5 py-0.5 rounded bg-marker border border-ink font-mono text-[11px] font-semibold uppercase tracking-wider text-ink mb-3">
               Selected Work
@@ -548,7 +579,7 @@
           </div>
         </div>
 
-        <!-- 6 Case Study Cards (Populated by renderProjects()) -->
+        <!-- Case Study Cards (Populated by renderProjects()) -->
         <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
       </div>
     </section>
@@ -815,6 +846,7 @@
     // 1. RESILIENT ASSET LOADER & DYNAMIC YOUTUBE AUTO-UPDATER
     // -----------------------------------------------------------------------
     const ASSETS = {
+      'starpod-banner': ['assets/starpod-banner.png', 'assets/starpod-banner.jpg', 'assets/starpod-banner.jpeg', 'assets/starpod-banner.webp'],
       'tab-title': ['assets/tab-title.jpeg', 'assets/tab-title.jpg', 'assets/tab-title.png'],
       'tab-icon': ['assets/tab-icon.png', 'assets/tab-icon.jpeg', 'assets/tab-icon.jpg'],
       'tab-loading': ['assets/tab-loading.gif', 'assets/tab-loading.png', 'assets/tab-loading.jpeg', 'assets/tab-loading.jpg'],
@@ -879,14 +911,13 @@
       imgEl.src = `https://placehold.co/800x450/FFFBEB/18181B?text=${label}`;
     }
 
-    function smartLogoImg(candidates, alt, monogram, fullBleed = false) {
+    function smartLogoImg(candidates, alt, monogram) {
       const list = Array.isArray(candidates) && candidates.length ? candidates : [''];
       const firstSrc = list[0];
       const encodedList = escapeAttr(JSON.stringify(list));
       const safeAlt = escapeAttr(alt || '');
       const safeMono = escapeAttr(monogram || '?');
-      const fitClass = fullBleed ? 'w-full h-full object-cover' : 'w-full h-full object-contain p-1.5';
-      return `<img src="${escapeAttr(firstSrc)}" alt="${safeAlt}" class="${fitClass}" data-candidates="${encodedList}" data-idx="0" data-monogram="${safeMono}" onerror="handleLogoImgError(this)" loading="lazy" />`;
+      return `<img src="${escapeAttr(firstSrc)}" alt="${safeAlt}" class="w-full h-full object-cover" data-candidates="${encodedList}" data-idx="0" data-monogram="${safeMono}" onerror="handleLogoImgError(this)" loading="lazy" />`;
     }
 
     function handleLogoImgError(imgEl) {
@@ -1082,6 +1113,8 @@
           title: 'Games, Production & Live Events',
           subtitle: 'Click any project to open the full breakdown with production notes, gameplay clips, and visual documentation.',
           cta: 'Open Case Study →',
+          comingSoon: 'Case Study Soon',
+          devlog: 'Devlog',
           play: 'Play',
           playFull: 'Play on Itch.io',
         },
@@ -1170,6 +1203,8 @@
           title: 'Jeux, Production & Événements Live',
           subtitle: 'Cliquez sur un projet pour ouvrir son étude de cas complète avec notes de production, vidéos et visuels.',
           cta: "Ouvrir l'étude de cas →",
+          comingSoon: 'Étude de cas bientôt',
+          devlog: 'Devlog',
           play: 'Jouer',
           playFull: 'Jouer sur Itch.io',
         },
@@ -1225,9 +1260,30 @@
     };
 
     // -----------------------------------------------------------------------
-    // 3. 6 CASE STUDIES: INTERLEAVED EDITORIAL STRUCTURE (TEXT -> MEDIA)
+    // 3. CASE STUDIES: INTERLEAVED EDITORIAL STRUCTURE (TEXT -> MEDIA)
     // -----------------------------------------------------------------------
     const projectsData = [
+      {
+        id: 'starpod',
+        category: 'games',
+        year: '2026–2027',
+        locked: true,
+        devlogUrl: 'https://www.youtube.com/@AntGameDev',
+        badge: { en: 'Current Project • Final Year', fr: 'Projet en cours • Fin d’année' },
+        title: { en: 'Starpod: Rush', fr: 'Starpod : Rush' },
+        role: { en: 'Game Director • Producer', fr: 'Game Director • Producer' },
+        duration: { en: 'Final Year', fr: "Fin d'année" },
+        meta: { en: 'Online Multiplayer • Spaceship Party Game', fr: 'Multijoueur en ligne • Party Game Spatial' },
+        thumbKey: 'starpod-banner',
+        thumbFallbackLabel: 'Starpod: Rush',
+        heroBannerKey: null,
+        pitch: {
+          en: 'Online multiplayer spaceship party game where players weaponize momentum to ram into opponents and destroy them. Currently in production as my final-year project, documented through a public devlog.',
+          fr: "Party game spatial multijoueur en ligne où les joueurs utilisent leur vitesse pour percuter et détruire leurs adversaires. Actuellement en production comme projet de fin d'année, suivi en devlog.",
+        },
+        sections: [],
+        outcomes: { en: [], fr: [] },
+      },
       {
         id: 'tab',
         category: 'games',
@@ -1236,6 +1292,7 @@
         badge: { en: 'Winner • ICAN x MSI Game Jam', fr: 'Vainqueur • Game Jam ICAN x MSI' },
         title: { en: 'TAB: Totally Accurate Burn-out', fr: 'TAB : Totally Accurate Burn-out' },
         role: { en: 'Project Lead • Producer • Programmer', fr: 'Chef de Projet • Producer • Programmeur' },
+        duration: { en: '48h Sprint', fr: 'Sprint 48h' },
         meta: { en: '48h Sprint • Team of 6 • Unity / C#', fr: 'Sprint 48h • Équipe de 6 • Unity / C#' },
         thumbKey: 'tab-title',
         heroBannerKey: 'tab-title',
@@ -1306,6 +1363,7 @@
         badge: { en: 'Winner • ICAN Lyon Game Jam', fr: 'Vainqueur • Game Jam ICAN Lyon' },
         title: { en: 'Witchcraft Blockout', fr: 'Witchcraft Blockout' },
         role: { en: 'Producer • Project Lead • Programmer', fr: 'Producer • Chef de Projet • Programmeur' },
+        duration: { en: '5 Days', fr: '5 Jours' },
         meta: { en: 'Versus Party Game • 2–4 Players • Unity • 5 Days', fr: 'Party Game Versus • 2–4 Joueurs • Unity • 5 Jours' },
         thumbKey: 'blockout-banner',
         heroBannerKey: 'blockout-banner',
@@ -1376,9 +1434,10 @@
         category: 'games',
         year: '2025',
         playUrl: 'https://gamedevant.itch.io/bloop-journey',
-        badge: { en: 'Co-op Tower Defense • 1 Month', fr: 'Tower Defense Coop • 1 Mois' },
+        badge: { en: 'Co-op Tower Defense', fr: 'Tower Defense Coop' },
         title: { en: 'Bloop Journey', fr: 'Bloop Journey' },
         role: { en: 'Producer • Systems & Product Lead', fr: 'Producer • Lead Systèmes & Produit' },
+        duration: { en: '1 Month', fr: '1 Mois' },
         meta: { en: 'Co-op Tower Defense • 2–4 Players • Unity • 1 Month', fr: 'Tower Defense Coop • 2–4 Joueurs • Unity • 1 Mois' },
         thumbKey: 'bloop-banner',
         thumbBg: 'bg-gradient-to-br from-amber-100 via-yellow-100 to-orange-100',
@@ -1452,6 +1511,7 @@
         badge: { en: 'Social Deduction Card Game', fr: 'Jeu de Cartes à Déduction Sociale' },
         title: { en: 'Long Live The King (LLTK: Froggenburg)', fr: 'Long Live The King (LLTK : Froggenburg)' },
         role: { en: 'Project Lead • Producer • Print Production', fr: 'Chef de Projet • Producer • Production Print' },
+        duration: { en: '2 Weeks', fr: '2 Semaines' },
         meta: { en: '3–4 Players • ~20 min • Team of 3', fr: '3–4 Joueurs • ~20 min • Équipe de 3' },
         thumbKey: 'lltk-banner',
         thumbBg: 'bg-gradient-to-br from-purple-100 via-violet-100 to-amber-100',
@@ -1523,6 +1583,7 @@
         badge: { en: 'Production Pipeline • Notion / Discord / Scrum', fr: 'Pipeline Production • Notion / Discord / Scrum' },
         title: { en: 'Agile Production & Roadmap Management', fr: 'Production Agile & Gestion de Roadmap' },
         role: { en: 'Lead Producer • Pipeline & Tooling Architect', fr: 'Lead Producer • Architecte Pipeline & Outils' },
+        duration: { en: '1 Year', fr: '1 An' },
         meta: { en: 'Year-Long Project • 13 Sprints • Automated Bot', fr: 'Projet Annuel • 13 Sprints • Bot Automatisé' },
         thumbKey: 'prod-epics',
         thumbBg: 'bg-[#191919]',
@@ -1605,6 +1666,7 @@
         badge: { en: 'Live Event Production • 24h Non-Stop', fr: 'Production Événementielle • 24h Non-Stop' },
         title: { en: '24h ICAN', fr: '24h ICAN' },
         role: { en: 'Event Producer • Operations Lead • Live Host', fr: 'Event Producer • Resp. Opérations • Animateur Live' },
+        duration: { en: '24h Non-Stop', fr: '24h Non-Stop' },
         meta: { en: '24h Non-Stop • 7 Floors • ICAN Paris • 2024', fr: '24h Non-Stop • 7 Étages • ICAN Paris • 2024' },
         thumbKey: 'ican-poster',
         thumbClass: 'w-full h-full object-cover object-[center_20%]',
@@ -1674,7 +1736,6 @@
         company: 'Scando Cie',
         logoKey: 'logo-scando',
         monogram: 'SC',
-        fullBleed: true,
         period: { en: 'Mar – Jul 2026', fr: 'Mars – Juil 2026' },
         role: { en: 'Assistant Project Manager (Internship)', fr: 'Assistant chef de projet (Stage)' },
         bullets: {
@@ -1715,7 +1776,6 @@
         company: 'EONOOS',
         logoKey: 'logo-eonoos',
         monogram: 'EO',
-        fullBleed: true,
         period: { en: 'Jun – Aug 2025', fr: 'Juin – Août 2025' },
         role: { en: 'Systems & Interactive Producer on Trames (Internship)', fr: 'Producer Systèmes & Interactif sur Trames (Stage)' },
         bullets: {
@@ -1778,7 +1838,6 @@
         school: 'Cours Florent',
         logoKey: 'logo-florent',
         monogram: 'CF',
-        fullBleed: true,
         period: { en: '2023 – 2024', fr: '2023 – 2024' },
         degree: { en: 'Acting & Theater Certificate', fr: "Formation de l'Acteur / Brevet théâtral" },
         bullets: {
@@ -1898,20 +1957,61 @@
       renderProjects();
     }
 
+    let hasAnimatedProjects = false;
     function renderProjects() {
       const grid = document.getElementById('projects-grid');
       const list = currentFilter === 'all'
         ? projectsData
         : projectsData.filter((p) => p.category === currentFilter);
 
-      grid.innerHTML = list.map((p) => {
+      const animateCards = !hasAnimatedProjects;
+      hasAnimatedProjects = true;
+
+      grid.innerHTML = list.map((p, idx) => {
+        const isLocked = Boolean(p.locked);
         const imgCls = p.thumbClass || 'w-full h-full object-cover';
         const thumbBg = p.thumbBg || 'bg-board';
+        const fallbackLabel = p.thumbFallbackLabel || ASSETS[p.thumbKey][0];
+        const revealAttr = animateCards ? 'wb-reveal' : '';
+        const delayStyle = animateCards ? `style="--reveal-delay: ${300 + idx * 65}ms;"` : '';
+        const cardBaseClass = isLocked
+          ? `wb-card-locked ${revealAttr} rounded-2xl p-5 flex flex-col justify-between`
+          : `wb-card ${revealAttr} rounded-2xl p-5 flex flex-col justify-between cursor-pointer group`;
+        const openAttr = isLocked ? '' : `onclick="openProjectModal('${p.id}')"`;
+
+        const actionBtnHTML = p.playUrl
+          ? `
+            <a
+              href="${p.playUrl}"
+              target="_blank"
+              rel="noopener noreferrer"
+              onclick="event.stopPropagation()"
+              class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-ink text-marker font-mono text-[10px] font-semibold border border-ink hover:bg-marker hover:text-ink transition-colors shadow-wb-sm"
+            >
+              <svg class="w-2.5 h-2.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              <span>${i18n[currentLang].work.play}</span>
+            </a>
+          `
+          : (p.devlogUrl
+            ? `
+              <a
+                href="${p.devlogUrl}"
+                target="_blank"
+                rel="noopener noreferrer"
+                onclick="event.stopPropagation()"
+                class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-ink text-marker font-mono text-[10px] font-semibold border border-ink hover:bg-marker hover:text-ink transition-colors shadow-wb-sm"
+              >
+                <svg class="w-2.5 h-2.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                <span>${i18n[currentLang].work.devlog}</span>
+              </a>
+            `
+            : '');
+
         return `
-          <article onclick="openProjectModal('${p.id}')" class="wb-card rounded-2xl p-5 flex flex-col justify-between cursor-pointer group">
+          <article ${openAttr} class="${cardBaseClass}" ${delayStyle}>
             <div>
               <div class="w-full h-44 rounded-xl overflow-hidden border-[1.5px] border-ink ${thumbBg} mb-4 flex items-center justify-center">
-                ${smartImg(ASSETS[p.thumbKey], p.title[currentLang], imgCls + ' group-hover:scale-[1.03] transition-transform duration-200', ASSETS[p.thumbKey][0])}
+                ${smartImg(ASSETS[p.thumbKey], p.title[currentLang], imgCls + (isLocked ? '' : ' group-hover:scale-[1.03] transition-transform duration-200'), fallbackLabel)}
               </div>
 
               <div class="flex items-start justify-between gap-2 mb-2.5">
@@ -1920,18 +2020,7 @@
                 </span>
                 <div class="flex flex-col items-end gap-1.5 shrink-0">
                   <span class="font-mono text-[11px] text-muted">${p.year}</span>
-                  ${p.playUrl ? `
-                    <a
-                      href="${p.playUrl}"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onclick="event.stopPropagation()"
-                      class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-ink text-marker font-mono text-[10px] font-semibold border border-ink hover:bg-marker hover:text-ink transition-colors shadow-wb-sm"
-                    >
-                      <svg class="w-2.5 h-2.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                      <span>${i18n[currentLang].work.play}</span>
-                    </a>
-                  ` : ''}
+                  ${actionBtnHTML}
                 </div>
               </div>
 
@@ -1946,9 +2035,9 @@
               </p>
             </div>
 
-            <div class="mt-5 pt-3.5 border-t border-dashed border-ink/20 flex items-center justify-between text-xs font-semibold text-ink">
-              <span>${i18n[currentLang].work.cta}</span>
-              <span class="font-mono text-[10px] text-muted">${p.meta[currentLang].split('•')[0].trim()}</span>
+            <div class="mt-5 pt-3.5 border-t border-dashed border-ink/20 flex items-center justify-between text-xs font-semibold ${isLocked ? 'text-muted' : 'text-ink'}">
+              <span>${isLocked ? i18n[currentLang].work.comingSoon : i18n[currentLang].work.cta}</span>
+              <span class="font-mono text-[10px] text-muted">${p.duration[currentLang]}</span>
             </div>
           </article>
         `;
@@ -1960,7 +2049,7 @@
         <div class="wb-card rounded-2xl p-5">
           <div class="flex items-start gap-3.5">
             <div class="w-11 h-11 rounded-xl bg-white border-[1.5px] border-ink shadow-wb-sm overflow-hidden flex items-center justify-center shrink-0 mt-0.5">
-              ${smartLogoImg(ASSETS[item.logoKey], item.company + ' logo', item.monogram, item.fullBleed)}
+              ${smartLogoImg(ASSETS[item.logoKey], item.company + ' logo', item.monogram)}
             </div>
             <div class="flex-1 min-w-0">
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
@@ -1987,7 +2076,7 @@
         <div class="wb-card rounded-2xl p-5">
           <div class="flex items-start gap-3.5">
             <div class="w-11 h-11 rounded-xl bg-white border-[1.5px] border-ink shadow-wb-sm overflow-hidden flex items-center justify-center shrink-0 mt-0.5">
-              ${smartLogoImg(ASSETS[item.logoKey], item.school + ' logo', item.monogram, item.fullBleed)}
+              ${smartLogoImg(ASSETS[item.logoKey], item.school + ' logo', item.monogram)}
             </div>
             <div class="flex-1 min-w-0">
               <div class="flex items-center justify-between gap-2">
@@ -2060,7 +2149,7 @@
 
     function openProjectModal(projectId) {
       const p = projectsData.find((item) => item.id === projectId);
-      if (!p) return;
+      if (!p || p.locked) return;
 
       const wasAlreadyOpen = activeProjectId !== null;
       activeProjectId = projectId;
@@ -2177,9 +2266,11 @@
 
     function navigateProject(direction) {
       if (!activeProjectId) return;
-      const idx = projectsData.findIndex((p) => p.id === activeProjectId);
-      const nextIdx = (idx + direction + projectsData.length) % projectsData.length;
-      openProjectModal(projectsData[nextIdx].id);
+      const unlocked = projectsData.filter((p) => !p.locked);
+      if (!unlocked.length) return;
+      const idx = unlocked.findIndex((p) => p.id === activeProjectId);
+      const nextIdx = (idx + direction + unlocked.length) % unlocked.length;
+      openProjectModal(unlocked[nextIdx].id);
     }
 
     function closeProjectModal() {
@@ -2295,5 +2386,3 @@
   </script>
 </body>
 </html>
-
-```
